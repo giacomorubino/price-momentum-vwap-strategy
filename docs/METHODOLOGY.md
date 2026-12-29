@@ -62,3 +62,15 @@ A side study of 877 SPY crosses (`RESULT_speed.md`) found no sign that waiting u
 ## Prop firm simulation
 
 Method, rules, other firms and what is left out: [PROP_FIRMS.md](PROP_FIRMS.md).
+
+## Running it
+
+The code expects 1-minute files in a sibling project, `../intraday-momentum/data/raw/polygon`, and that project's download tool. `src/vixfetch.py` rebuilds the VIX history from FRED with your own key. `.gitattributes` keeps every file byte for byte, so the hashes in the manifests can be checked.
+
+## Sources
+
+- Zarattini, Aziz and Barbon, "Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)", SSRN 4824172
+- Zarattini and Aziz, "Volume Weighted Average Price (VWAP): The Holy Grail for Day Trading Systems", SSRN 4631351
+- Gao, Han, Li and Zhou, "Market Intraday Momentum", Journal of Financial Economics, 2018
+- Baltussen, Da, Lammers and Martens, "Hedging Demand and Market Intraday Momentum", Journal of Financial Economics, 2021
+- de Lataillade, Deremble, Potters and Bouchaud, "Optimal Trading with Linear Costs", 2012

@@ -1,6 +1,6 @@
 """Numbers for the README: noise band only, backtest (QQQ, Jan 2018 - Sep 2023) and out-of-sample (Oct 2023 - Dec 2026).
 Recomputes nothing about the rule: same positions as nb.py. Both periods use the cost model of plan 007 (3 cents a share per round trip plus the US sale fee).
-python readme_stats.py stats | coin | ftmo"""
+python readme_stats.py stats | coinpart | coin | ftmo"""
 import sys, json, numpy as np, pandas as pd, nb, qday as q, sixrule as s
 CUT = {"backtest": False, "oos": True}
 def series(final):
@@ -15,13 +15,18 @@ if mode == "stats":
     out, rows = {}, []
     for k, f in CUT.items(): b, d, P, u, g, t, x = series(f); out[k] = {a: (float(v) if np.isscalar(v) and not isinstance(v, str) else v) for a, v in stats(u, d, P, g, t, x).items()}; rows.append(pd.DataFrame({"date": u.strftime("%Y-%m-%d"), "period": k, "gross_bp": g, "round_trips": t, "net_bp": x}))
     pd.concat(rows).to_csv(q.RES / "readme_days.csv", index=False, float_format="%.6g"); (q.RES / "readme_stats.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+elif mode == "coinpart":
+    # coinpart oos 0 10000 repeats the plan 007 test seed for seed; the backtest is split over seeds 1-10 of 1,000 markets each
+    k, part, n = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); b, d, P, u, g, t, x = series(CUT[k]); r = np.random.default_rng(nb.SEED + part); c = np.empty(n)
+    for i in range(n): Pf, mf, _ = b.sides(r.integers(0, 2, b.step.shape) * 2. - 1); c[i] = (Pf * mf).sum(1).mean()
+    np.savetxt(q.RES / f"_coin_{k}_{part}.txt", c); print("done", k, part)
 elif mode == "coin":
-    out = {}
-    for k, f in CUT.items():
-        b, d, P, u, g, t, x = series(f); r = np.random.default_rng(nb.SEED); c = np.empty(10000)
-        for i in range(len(c)): Pf, mf, _ = b.sides(r.integers(0, 2, b.step.shape) * 2. - 1); c[i] = (Pf * mf).sum(1).mean()
-        out[k] = {"strategy_gross_bp": float(g.mean()), "coin_mean": float(c.mean()), "coin_sd": float(c.std()), "coin_p95": float(np.percentile(c, 95)), "coin_max": float(c.max()), "beaten": float((c < g.mean()).mean()), "p": float((1 + (c >= g.mean() - 1e-9).sum()) / (len(c) + 1))}; pd.Series(c).round(4).to_csv(q.RES / f"readme_coin_{k}.csv", index=False, header=["gross_bp"]); print(k, json.dumps(out[k]), flush=True)
-    (q.RES / "readme_coin.json").write_text(json.dumps(out, indent=1))
+    J = json.loads((q.RES / "readme_stats.json").read_text()); out = {}
+    for k in CUT:
+        c = np.concatenate([np.loadtxt(f) for f in sorted(q.RES.glob(f"_coin_{k}_*.txt"))]); g = J[k]["mean_gross_bp"]
+        if len(c) != 10000: q.stop(f"{k}: {len(c)} markets")
+        out[k] = {"markets": len(c), "strategy_gross_bp": g, "coin_mean": float(c.mean()), "coin_sd": float(c.std()), "coin_p95": float(np.percentile(c, 95)), "coin_max": float(c.max()), "beaten": float((c < g).mean()), "p": float((1 + (c >= g - 1e-9).sum()) / (len(c) + 1))}; pd.Series(c).round(4).to_csv(q.RES / f"readme_coin_{k}.csv", index=False, header=["gross_bp"])
+    (q.RES / "readme_coin.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
 elif mode == "ftmo":
     import prop_sim as p
     h = p.history()["noise band, final test"]; F = p.FIRMS["FTMO 2-Step 100K"]; Z = 250; out = {}; rng = np.random.default_rng(17)
@@ -29,12 +34,13 @@ elif mode == "ftmo":
         a = p.run(F, h, Z, e); L = p.run.last; a["p_lose_fee"] = float((L <= -F["fee"] + 1).mean()); a["avg_win"] = float(L[L > 0].mean()); a["in_turn"] = {k: [float((T > 0).mean()), float(np.median(T)), float(T.mean()), float((T <= -k * F["fee"] + 1).mean())] for k in (1, 2, 3, 4, 6) for T in [rng.choice(L, (20000, k)).sum(1)]}; a["copies4"] = [float((L > 0).mean()), float(np.median(4 * L)), float(4 * L.mean()), float((L <= -F["fee"] + 1).mean())]; out[e] = a; np.savetxt(q.RES / f"readme_ftmo_{e}.csv", L, fmt="%.0f")
     g, w, t = h; X = (g - t * F["cost"]) * Z / 10; W = np.minimum(w - t * F["cost"], g - t * F["cost"]) * Z / 10; W = np.where(t > 0, W, 0); u = pd.read_csv(q.RES / "nb_final_days.csv").date; bal, ph, days, npay, clock, cash, att = 0., 1, 0, 0, 0, -F["fee"], 1; rows, ev = [], [[u[0], "start", 1]]
     for i in range(len(X)):
+        shown = (att, ph)
         dead = bal + W[i] <= -F["dd"] or W[i] <= -F["daily"]; note = ""
-        if dead: note = f"account {att} closed in phase {ph}" ; bal, ph, days, npay, clock, att = 0., 1, 0, 0, 0, att + 1; cash -= F["fee"]
+        if dead: note = f"account {att} closed in phase {ph}"; end = bal; bal, ph, days, npay, clock, att = 0., 1, 0, 0, 0, att + 1; cash -= F["fee"]
         else:
-            bal += X[i]; days += t[i] > 0; clock += 1
+            bal += X[i]; end = bal; days += t[i] > 0; clock += 1
             if ph < 3 and bal >= F["targets"][ph - 1] and days >= F["mind"]: note = f"account {att} passed phase {ph}"; ph += 1; bal, days, clock = 0., 0, 0
             elif ph == 3 and clock >= 10 and bal > 100: pay = bal * F["split"] + (F["fee"] if npay == 0 else 0); cash += pay; note = f"payout {pay:.0f}"; npay += 1; bal, clock = 0., 0
-        rows.append([u[i], att, ph, round(bal), round(cash)])
+        rows.append([u[i], *shown, round(end), round(cash)])
         if note: ev.append([u[i], note, round(cash)])
     pd.DataFrame(rows, columns=["date", "account", "phase", "balance", "cash"]).to_csv(q.RES / "readme_ftmo_replay.csv", index=False); out["replay"] = {"cash": cash, "accounts": att, "events": ev}; (q.RES / "readme_ftmo.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))

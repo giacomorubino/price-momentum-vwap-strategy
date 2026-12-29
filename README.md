@@ -1,98 +1,116 @@
 # Price Momentum / VWAP Strategy
 
-A pre-registered test of whether intraday price momentum around VWAP makes money on QQQ and SPY.
+An intraday momentum strategy on QQQ, the fund that tracks the Nasdaq-100. It waits for a move that is unusually large for the time of day, follows it, and is flat by the close.
 
-**Bottom line (29 December 2026): not proven, not traded.** The best version, a published "noise band", made +3.0bp a day after costs on 804 unseen QQQ days (2 Oct 2023 to 28 Dec 2026). It missed the pass mark set in advance (3.0% chance of luck, 2.5% allowed). The best 8 days made all of the profit.
+## How it works
 
-1bp is 0.01%, so 3bp a day is about $15 on $50,000, before commissions and tax.
+Most intraday moves are noise. A few are the start of a trend. The strategy uses a **noise band**, the range QQQ normally covers by each time of day, to tell the two apart.
 
-## The idea
+1. **Measure what is normal.** For each time of day, take the average distance from the open over the previous 14 days. Draw a band that far above and below today's open and yesterday's close.
+2. **Wait for a breakout.** Every half hour from 10:00 to 15:30 in New York, compare the price with the band and with VWAP, the day's average price weighted by volume.
+   - Above both: buy.
+   - Below both: sell short.
+   - Anything else: stay in cash.
+3. **Follow the move, then get out.** Hold while the breakout lasts, leave if a half-hourly check finds the price back inside, and close everything at 16:00.
 
-VWAP is the average price paid so far today, weighted by volume. The first guess was that price is pulled back to VWAP. The data said the opposite: moves away from VWAP tended to continue, so every version here follows the move.
+![A simulated day: the price leaves the noise band at 12:30, the strategy buys, holds, and sells at the close](docs/img/how_it_works.png)
 
-## The final strategy: noise band
+The rule comes from Zarattini, Aziz and Barbon (2024) and is applied here to QQQ without leverage. Exact definitions are in [PLAN_007.md](PLAN_007.md).
 
-From Zarattini, Aziz and Barbon (2024), "Beat the Market" (SSRN 4824172), applied unchanged to QQQ without leverage.
+## Performance
 
-1. `s` = the average distance from the open at this time of day, over the previous 14 usable days.
-2. Upper line = the higher of today's open and yesterday's close, times (1 + s). Lower line = the lower of the two, times (1 - s).
-3. At 10:00, 10:30, ... 15:30 New York: go long if price is above the upper line and VWAP; go short if it is below the lower line and VWAP; otherwise hold cash.
-4. Close everything at 16:00. Trades fill at the next minute's average price.
+After costs, with no leverage.
 
-## Results
+| | Backtest | Out-of-sample (OOS) |
+|---|---:|---:|
+| Period | Jan 2018 - Sep 2023 | Oct 2023 - Dec 2026 |
+| Trading days | 1,416 | 804 |
+| Total return | +109.1% | +26.1% |
+| Annualised return | 14.0% | 7.5% |
+| Annualised volatility | 9.0% | 8.3% |
+| **Sharpe ratio** | **1.50** | **0.91** |
+| Sharpe, 95% range | 0.68 to 2.33 | -0.19 to 2.01 |
+| **Sortino ratio** | **2.78** | **1.93** |
+| **Maximum drawdown** | **-4.8%** | **-9.9%** |
+| Calmar ratio | 2.95 | 0.76 |
+| Profit factor | 1.44 | 1.28 |
+| Win rate, days traded | 44.8% | 44.4% |
+| Average win / average loss | 1.77 | 1.60 |
+| Share of days traded | 59% | 57% |
+| Correlation with QQQ | -0.08 | -0.03 |
+| t-statistic | 3.57 | 1.63 |
+| **p-value** | **< 0.001** | **0.030** |
 
-### Choosing between six versions (QQQ, Jan 2018 to Sep 2023, after costs)
+The p-value tests whether average daily profit is above zero (one-sided bootstrap). The significance level set in advance for the OOS test was 0.025. The strategy was selected on the backtest years, so those figures are flattering. The OOS data was opened once, with the rules locked.
 
-| Version | bp a day | Sharpe | Round trips a day |
-|---|---|---|---|
-| 1. Current rule: flip on every VWAP cross | -2.2 | -0.29 | 16.3 |
-| 2. Buffer: ignore small crosses | +5.0 | 0.71 | 3.2 |
-| 3. Buffer + stop at VWAP | +5.7 | 0.87 | 4.6 |
-| 4. Buffer, volatile days only | +4.2 | 0.64 | 2.0 |
-| 5. VWAP rule checked every half hour | +7.4 | 1.08 | 3.0 |
-| **6. Noise band** | **+6.2** | **1.73** | **0.9** |
+### Compared with a coin flip
 
-These years were already studied, so the figures flatter every version. On SPY 2007-2017 the noise band made +2.9bp a day, but +1.3bp without 2008, and its authors had used those years.
+The same rule was run on 10,000 made-up markets. Each keeps the real size of every one-minute move but decides its direction by coin flip, so there is no trend to find.
 
-### Final test, run once (QQQ, 2 Oct 2023 to 28 Dec 2026)
+| Average profit per day, before costs | Backtest | Out-of-sample |
+|---|---:|---:|
+| Strategy | +6.6 bp | +3.7 bp |
+| Average coin flip | 0.0 bp | 0.0 bp |
+| Best 5% of coin flips | above +2.8 bp | above +3.1 bp |
+| **Coin flips beaten** | **99.99%** | **97.4%** |
+| p-value | < 0.001 | 0.026 |
 
-| Condition | Needed | Result | |
-|---|---|---|---|
-| Profit over the whole period | p <= 0.025 | +3.0bp a day, p 0.030 | missed |
-| Profit in 2025-26 alone | p <= 0.10 | +3.7bp a day, p 0.055 | met |
-| Beats coin-flip markets | p <= 0.05 | p 0.026 | met |
-| Beats the right trades on the wrong days | p <= 0.05 | p 0.020 | met |
+1 bp is 0.01%, or $1 for every $10,000 traded.
 
-**Verdict: inconclusive.** An edge of 5bp is not ruled out, and neither is zero. The worst fall from a peak was 10.3%. The same rule on SPY to mid-August 2026 made about nothing (+0.15bp a day).
+![Growth of $100 over the backtest and out-of-sample periods, with drawdowns below](docs/img/equity_curve.png)
 
-### Everything tried
-
-| Plan | Question | Outcome |
-|---|---|---|
-| 001 | Can we predict whether SPY's last hour will be choppy? | No |
-| 002 | Does the 3pm gap to VWAP predict the last hour? | No |
-| 003 | Flip on every cross, 3 to 4pm, SPY | Worked in training, mostly faded after May 2022 |
-| 004 | Last five minutes only, SPY, unseen 2025 to Aug 2026 | Failed: -0.6bp a day |
-| 005 | All-day flips on unseen QQQ | Locked, never run; replaced by 006 |
-| 006 | Six versions: choose on QQQ, confirm on SPY | Noise band chosen and confirmed |
-| 007 | Noise band on unseen QQQ | **Inconclusive** |
-
-A side study of 877 SPY crosses (`RESULT_speed.md`) found no sign that waiting up to 20 seconds after a signal costs anything.
-
-## How the testing was kept honest
-
-- Each plan was written, and hashed with SHA-256, before its result was seen. See `PLAN*.md` and `MANIFEST*.json`.
-- Final test data was opened once. The code refuses to run a second time.
-- Results were compared with markets where every minute's direction is a coin flip, and with the same trades placed on the wrong days.
-- A second version, written separately from the plan alone, matched every day of the final test.
-- Mistakes and changes are logged in `AMENDMENTS.md` and in the results files. One matters most: an earlier project had already rejected the noise band on SPY because it faded in 2025-26, and that was missed when plan 006 was written.
-
-## Limits
-
-- The final data is spent. No variation of the noise band should be tested on it.
-- At 3bp a day, proving the edge on new days would take about nine years.
-- Fills are assumed, not real. No order has ever been sent.
-- This is research, not investment advice.
-
-## Files
-
-- `PLAN*.md`, `RESULT*.md`: each question, its rules fixed in advance, and what happened
-- `src/sixrule.py`: the six versions. `src/nb.py`: the final test. `src/sixblind.py`: the independent second version
-- `src/qday.py`: data loading, checks and VWAP. `src/speed.py`, `src/speedrep.py`: the speed study
-- `results/`: logs and daily results in bp
-
-## Running it
-
-Needs Python 3.12, numpy, pandas, scipy and pyarrow. Price data is not included, because it is licensed from Massive (formerly Polygon) and LSEG. The code expects 1-minute files in a sibling project, `../intraday-momentum/data/raw/polygon`, and that project's download tool. `src/vixfetch.py` rebuilds the VIX history from FRED with your own key. `.gitattributes` keeps every file byte for byte, so the hashes in the manifests can be checked.
-
-## Main sources
-
-- Zarattini and Aziz, "Volume Weighted Average Price (VWAP): The Holy Grail for Day Trading Systems", SSRN 4631351
-- Zarattini, Aziz and Barbon, "Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)", SSRN 4824172
-- Gao, Han, Li and Zhou, "Market Intraday Momentum", Journal of Financial Economics, 2018
-- Baltussen, Da, Lammers and Martens, "Hedging Demand and Market Intraday Momentum", Journal of Financial Economics, 2021
-- de Lataillade, Deremble, Potters and Bouchaud, "Optimal Trading with Linear Costs", 2012
+![Distribution of 10,000 coin-flip results with the strategy marked, for the backtest and out-of-sample periods](docs/img/coin_flip.png)
 
 ## Prop firm challenges
 
-An exploratory simulation of these strategies in prop firm challenges is in [docs/PROP_FIRMS.md](docs/PROP_FIRMS.md).
+The strategy made money out of sample, but the evidence is inconclusive for trading it live with real capital. A prop firm challenge has a different payoff, and a small or uncertain edge can be worth more there.
+
+**The asymmetry.** You pay a fixed fee to trade a simulated account. If you reach the profit targets without breaking the loss limits, you keep most of what the account then makes. The most you can lose is the fee, while the upside stays open. That is a convex payoff, much like buying an option.
+
+**The account used here:** FTMO $100k 2-Step. Reach +10%, then +5%, without losing 5% in a day or 10% overall. The fee is about $635, refunded with the first payout, and the trader keeps 80% of profits.
+
+### Expected value per account
+
+20,000 simulated accounts built from the OOS days, holding $250k per trade, which is 2.5 times the account. The three columns show what happens if the true edge is smaller than the one measured.
+
+| Per $100k account | OOS edge | Half the edge | Break-even after costs |
+|---|---:|---:|---:|
+| Chance of passing | 46% | 27% | 13% |
+| Chance of at least one payout | 41% | 22% | 10% |
+| **Expected value after the fee** | **+$4,169** | **+$1,244** | **$0** |
+| Average profit when paid | +$11,093 | +$7,734 | +$5,608 |
+| Best 5% of accounts | above $22,330 | above $12,041 | above $4,143 |
+| Typical (median) account | -$635 | -$635 | -$635 |
+| Most you can lose | -$635 | -$635 | -$635 |
+
+Most accounts lose the fee. The expected value comes from the minority that are paid several times that.
+
+### Why several accounts help
+
+One account is a long shot. Several, bought **one after another**, give the asymmetry more chances to show up.
+
+| Chance of being ahead overall | OOS edge | Half the edge | Break-even after costs |
+|---|---:|---:|---:|
+| 1 account | 41% | 22% | 10% |
+| 2 accounts | 63% | 37% | 17% |
+| 4 accounts | 84% | 55% | 27% |
+| 6 accounts | 92% | 66% | 32% |
+
+Running copies at the same time does not do this. They take the same trades, so they pass or fail together: four copies at half the edge still have a 22% chance of being ahead, with four fees at risk.
+
+![Replay of one FTMO account at a time over the out-of-sample days, with the cash received below](docs/img/ftmo_replay.png)
+
+This replays the OOS days in order. Four accounts were bought, two were funded, and the trader ended $19,435 ahead, all of it from payouts after June 2026. It is one historical path, so the tables above are the better guide.
+
+The simulation assumes a cost of 0.8 bp per round trip and that 95% of payouts owed arrive. It leaves out news restrictions, payout refusals and rule changes. Rules, method and other firms are in [docs/PROP_FIRMS.md](docs/PROP_FIRMS.md).
+
+## Repository
+
+- [docs/METHODOLOGY.md](docs/METHODOLOGY.md): how the testing was done, how each statistic is computed, the full research log and the limits
+- `PLAN*.md`, `RESULT*.md`: each question, its rules fixed in advance, and what happened
+- `src/nb.py`: the strategy and its OOS test. `src/readme_stats.py`, `src/readme_plots.py`: the numbers and charts on this page. `src/prop_sim.py`: the challenge simulator
+- `results/`: logs and daily results
+
+Needs Python 3.12, numpy, pandas, scipy, pyarrow and matplotlib. Price data is licensed from Massive (formerly Polygon) and LSEG, so it is not included. Setup notes and sources are in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+
+Research only, not investment advice.
