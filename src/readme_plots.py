@@ -1,48 +1,65 @@
-"""Draws the README charts from results/readme_*.csv. Needs matplotlib. No price data is read; the example day is simulated."""
+"""Draws the README charts from results/*.csv in the style of LSEG Workspace's dark charts. Needs matplotlib. No price data is read.
+Colours and layout follow LSEG's public Element Framework chart examples. Figtree (open licence) stands in for LSEG's own typeface, which is licensed for LSEG products only."""
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, matplotlib.dates as md
-from matplotlib.ticker import FuncFormatter, PercentFormatter
-R = Path(__file__).resolve().parent.parent; RES, IMG = R / "results", R / "docs" / "img"; BLUE, ORANGE, RED, INK, SUB, GRID = "#257de0", "#f47230", "#ec4647", "#191919", "#666666", "#e6e6e6"
-plt.rcParams.update({"font.family": ["Segoe UI", "DejaVu Sans"], "font.size": 11, "text.color": INK, "axes.labelcolor": SUB, "xtick.color": SUB, "ytick.color": SUB, "axes.edgecolor": GRID, "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False, "axes.grid": True, "axes.grid.axis": "y", "grid.color": GRID, "grid.linewidth": 1, "axes.axisbelow": True, "xtick.major.size": 0, "ytick.major.size": 0, "axes.titlelocation": "left", "axes.titlesize": 12, "axes.titleweight": "bold", "lines.linewidth": 2, "lines.solid_joinstyle": "round", "savefig.dpi": 170, "savefig.facecolor": "white"})
-def head(f, t, sub): f.text(.012, .985, t, fontsize=15, weight="bold", va="top"); f.text(.012, .985 - .42 / f.get_figheight(), sub, fontsize=11, color=SUB, va="top")
+from matplotlib import font_manager as fm
+from matplotlib.colors import LinearSegmentedColormap, to_rgba
+from matplotlib.offsetbox import AnchoredOffsetbox, HPacker, TextArea, VPacker
+R = Path(__file__).resolve().parent.parent; RES, IMG = R / "results", R / "docs" / "img"
+for f in (R / "assets" / "fonts").glob("*.ttf"): fm.fontManager.addfont(f)
+FRAME, PANEL, GRID, EDGE, TXT, DIM, WHITE = "#0d0d0d", "#1a1a1a", "#292929", "#404040", "#cccccc", "#999999", "#ffffff"
+BLUE, ORANGE, GREEN, AMBER, RED = "#6678ff", "#ff5000", "#00c389", "#ffc800", "#f5475b"
+plt.rcParams.update({"font.family": "Figtree", "font.size": 11, "text.color": TXT, "figure.facecolor": FRAME, "savefig.facecolor": FRAME, "axes.facecolor": PANEL, "axes.edgecolor": EDGE, "axes.linewidth": .8, "axes.grid": True, "grid.color": GRID, "grid.linewidth": .8, "axes.axisbelow": True, "xtick.color": DIM, "ytick.color": DIM, "xtick.labelcolor": TXT, "ytick.labelcolor": TXT, "xtick.major.size": 0, "ytick.major.size": 4, "ytick.major.width": .8, "lines.linewidth": 1.5, "lines.solid_joinstyle": "round", "savefig.dpi": 200, "axes.unicode_minus": False})
+usd = lambda v: f"{'-' if v < 0 else ''}${abs(v):,.0f}"
+def sheet(h, title, sub, **k):
+    """Dark frame with a header strip, like a Workspace chart window."""
+    f = plt.figure(figsize=(11, h)); f.text(.018, 1 - .26 / h, title, color=WHITE, fontsize=13.5, weight=600, va="center"); f.text(.018, 1 - .55 / h, sub, color=DIM, fontsize=10.5, va="center"); return f, 1 - .82 / h
+def right(a, fmt):
+    a.yaxis.tick_right(); a.yaxis.set_label_position("right"); a.yaxis.set_major_formatter(lambda v, _: fmt(v)); [a.spines[s].set_visible(False) for s in ("left", "top")]; a.margins(x=0)
+def tag(a, y, text, col, ink=WHITE, dotted=True, dy=0):
+    """Last-value label on the right axis, with the dotted line that LSEG charts run across the panel."""
+    if dotted: a.axhline(y, color=col, lw=.9, ls=(0, (1.5, 2)), zorder=2)
+    a.annotate(text, (1, y), xycoords=("axes fraction", "data"), xytext=(5, dy), textcoords="offset points", va="center", ha="left", color=ink, fontsize=10.5, weight=600, zorder=9, annotation_clip=False, bbox=dict(boxstyle="square,pad=.32", fc=col, ec="none"))
+def legend(a, rows, loc="upper left"):
+    """Name : value pairs, value in the series colour."""
+    z = [HPacker(children=[TextArea(n + "  ", textprops=dict(color=TXT if v else WHITE, fontsize=10.5 if v else 11.5, weight=400 if v else 600)), TextArea(v, textprops=dict(color=c, fontsize=10.5, weight=600))], pad=0, sep=0) for n, v, c in rows]; o = AnchoredOffsetbox(loc, child=VPacker(children=z, pad=0, sep=4), frameon=True, pad=.45, borderpad=.5, prop=dict(size=10.5)); o.patch.set(fc=PANEL, ec="none", alpha=.86, boxstyle="square,pad=0"); o.set_zorder(8); a.add_artist(o)
+def fade(a, x, y, col, base, top=.42):
+    """Gradient under a line, strongest at the top of the panel."""
+    lo, hi = a.get_ylim(); xn = md.date2num(x) if np.issubdtype(np.asarray(x).dtype, np.datetime64) else np.asarray(x, float); c = LinearSegmentedColormap.from_list("g", [to_rgba(col, 0.), to_rgba(col, top)]); im = a.imshow(np.linspace(0, 1, 256)[:, None], extent=[xn[0], xn[-1], base, max(y.max(), base + 1e-9)], origin="lower", aspect="auto", cmap=c, zorder=1.5); p = a.fill_between(xn, y, base, color="none", lw=0); im.set_clip_path(p.get_paths()[0], a.transData); a.set_ylim(lo, hi)
 def save(f, n): f.savefig(IMG / n); plt.close(f); print(n)
+
 def equity():
-    d = pd.read_csv(RES / "readme_days.csv", parse_dates=["date"]); eq = 100 * np.cumprod(1 + d.net_bp / 1e4); dd = eq / np.maximum(eq.cummax(), 100) - 1; o = (d.period == "oos").to_numpy(); cut = d.date[o].iloc[0]
-    f, (a, b) = plt.subplots(2, 1, figsize=(11, 6.6), sharex=True, gridspec_kw={"height_ratios": [3, 1], "hspace": .16}); f.subplots_adjust(left=.06, right=.93, top=.86, bottom=.06); head(f, "Growth of \\$100, after costs", "Noise band on QQQ, no leverage. The out-of-sample data was held back and opened once, after the rules were locked.")
-    j = np.flatnonzero(o)[0]
-    for ax, y in ((a, eq), (b, dd)):
-        ax.plot(d.date[:j + 1], y[:j + 1], color=BLUE); ax.plot(d.date[j:], y[j:], color=ORANGE); ax.axvline(cut, color=SUB, lw=1.5, ls=(0, (4, 2.7))); ax.axvspan(cut, d.date.iloc[-1], color=ORANGE, alpha=.06, lw=0)
-    b.fill_between(d.date[:j + 1], dd[:j + 1], 0, color=BLUE, alpha=.1, lw=0); b.fill_between(d.date[j:], dd[j:], 0, color=ORANGE, alpha=.1, lw=0); a.axhline(100, color="#bdbdbd", lw=1, zorder=1)
-    top = eq.max() * 1.06; a.set_ylim(90, top); a.text(cut - pd.Timedelta(days=25), top * .985, "Backtest (train)", ha="right", va="top", weight="bold"); a.text(cut + pd.Timedelta(days=25), top * .985, "Out-of-sample (test)", ha="left", va="top", weight="bold")
-    a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:.0f}")); b.yaxis.set_major_formatter(PercentFormatter(1, 0)); b.set_title("Drawdown: fall from the previous peak", fontsize=11, color=SUB, weight="normal"); a.annotate(f"${eq.iloc[-1]:.0f}", (d.date.iloc[-1], eq.iloc[-1]), xytext=(8, 0), textcoords="offset points", va="center"); a.set_xlim(d.date.iloc[0], d.date.iloc[-1]); b.xaxis.set_major_locator(md.YearLocator()); b.xaxis.set_major_formatter(md.DateFormatter("%Y")); save(f, "equity_curve.png")
+    d = pd.read_csv(RES / "readme_days.csv", parse_dates=["date"]); eq = 100 * np.cumprod(1 + d.net_bp / 1e4); dd = 100 * (eq / np.maximum(eq.cummax(), 100) - 1); o = (d.period == "oos").to_numpy(); j = np.flatnonzero(o)[0]; J = json.loads((RES / "readme_stats.json").read_text()); x = d.date.to_numpy()
+    h = 6.6; f, top = sheet(h, "Noise band on QQQ, growth of \\$100", "Daily, after costs, no leverage. Out-of-sample data was held back and opened once, after the rules were locked."); g = f.add_gridspec(2, 1, height_ratios=[3.1, 1], hspace=.05, left=.018, right=.925, top=top, bottom=.062); a = f.add_subplot(g[0]); b = f.add_subplot(g[1], sharex=a)
+    a.set_ylim(90, 318); b.set_ylim(-11.8, .9)
+    for ax, y, base in ((a, eq, 90), (b, dd, None)):
+        for s, col in ((slice(0, j + 1), BLUE), (slice(j, None), ORANGE)):
+            ax.plot(x[s], y[s], color=col, zorder=4)
+            if base is not None: fade(ax, x[s], y[s].to_numpy(), col, base)
+            else: ax.fill_between(x[s], y[s], 0, color=col, alpha=.22, lw=0)
+        ax.axvline(x[j], color=WHITE, lw=.9, zorder=5)
+    right(a, lambda v: f"{v:.0f}"); right(b, lambda v: f"{v:.0f}%"); a.set_yticks(range(100, 301, 25)); b.set_yticks([0, -5, -10]); a.set_xlim(x[0], x[-1] + np.timedelta64(25, "D")); plt.setp(a.get_xticklabels(), visible=False); a.spines["bottom"].set_visible(False)
+    a.annotate("Backtest", (x[j], 311), xytext=(-9, 0), textcoords="offset points", ha="right", va="top", color=WHITE, weight=600); a.annotate("Out-of-sample", (x[j], 311), xytext=(9, 0), textcoords="offset points", ha="left", va="top", color=WHITE, weight=600)
+    B, O = J["backtest"], J["oos"]; legend(a, [("Backtest", f"{100*B['total_return']:+.1f}%   Sharpe {B['sharpe']:.2f}", BLUE), ("Out-of-sample", f"{100*O['total_return']:+.1f}%   Sharpe {O['sharpe']:.2f}", ORANGE)]); tag(a, eq.iloc[-1], f"{eq.iloc[-1]:.2f}", ORANGE)
+    b.text(.009, .1, "Drawdown", transform=b.transAxes, color=TXT, fontsize=10.5, zorder=8); b.xaxis.set_major_locator(md.YearLocator()); b.xaxis.set_major_formatter(md.DateFormatter("%Y")); save(f, "equity_curve.png")
+
 def coin():
-    J = json.loads((RES / "readme_coin.json").read_text()); f, ax = plt.subplots(1, 2, figsize=(11, 4.5), sharex=True); f.subplots_adjust(left=.03, right=.98, top=.72, bottom=.14, wspace=.08); head(f, "The strategy against 10,000 coin-flip markets", "Each coin-flip market keeps the real size of every one-minute move but picks its direction at random.")
-    C = {k: pd.read_csv(RES / f"readme_coin_{k}.csv").gross_bp for k in J}; bins = np.arange(-9, 9.01, .3)
-    for a, (k, n, col) in zip(ax, (("backtest", "Backtest", BLUE), ("oos", "Out-of-sample", ORANGE))):
-        h, _, _ = a.hist(C[k], bins, color="#c9ccd1", rwidth=.88); v = J[k]["strategy_gross_bp"]; a.set_ylim(0, h.max() * 1.18); a.plot([v, v], [0, h.max() * .8], color=col, lw=3); a.text(v, h.max() * .84, f"Strategy {v:+.1f}\nbeat {100*J[k]['beaten']:.1f}%" if J[k]["beaten"] < .9999 else f"Strategy {v:+.1f}\nbeat all but {round(10000*(1-J[k]['beaten']))} of 10,000" if J[k]["beaten"] < 1 else f"Strategy {v:+.1f}\nbeat all 10,000", ha="center", va="bottom"); a.set_title(n); a.set_yticks([]); a.grid(False); a.set_xlabel("Average profit per day before costs, basis points (0.01%)"); a.spines["bottom"].set_color("#bdbdbd")
+    J = json.loads((RES / "readme_coin.json").read_text()); h = 4.5; f, top = sheet(h, "Noise band against 10,000 coin-flip markets", "Average profit per day before costs, in basis points (0.01%). Each market keeps the real size of every one-minute move and flips its direction at random."); g = f.add_gridspec(1, 2, wspace=.02, left=.018, right=.982, top=top, bottom=.082); bins = np.arange(-8.1, 8.2, .3)
+    for k, (key, n, col) in enumerate((("backtest", "Backtest", BLUE), ("oos", "Out-of-sample", ORANGE))):
+        a = f.add_subplot(g[k]); c = pd.read_csv(RES / f"readme_coin_{key}.csv").gross_bp; H, E = np.histogram(c, bins); v = J[key]["strategy_gross_bp"]; M = 1340; a.bar((E[:-1] + E[1:]) / 2, H, width=.24, color=["#5c5c5c" if e < v else col for e in E[:-1]], lw=0, zorder=3); a.set_ylim(0, M); a.set_xlim(-8.1, 8.1); [a.spines[s].set_visible(False) for s in ("left", "top", "right")]; a.set_yticks(range(0, 1201, 300), [""] * 5); a.tick_params(axis="y", length=0); a.set_xticks(range(-6, 7, 3), [f"{t:+d}" if t else "0" for t in range(-6, 7, 3)])
+        a.axvline(v, ymax=.60, color=col, lw=1.5, zorder=5); a.annotate(f"{v:+.1f} bp", (v, .60 * M), ha="center", va="bottom", xytext=(0, 4), textcoords="offset points", color=WHITE, fontsize=10.5, weight=600, bbox=dict(boxstyle="square,pad=.32", fc=col, ec="none"), zorder=6); legend(a, [(n, "", WHITE), ("Coin flips beaten", f"{100*J[key]['beaten']:.2f}%" if J[key]["beaten"] > .999 else f"{100*J[key]['beaten']:.1f}%", col), ("p-value", "< 0.001" if J[key]["p"] < .001 else f"{J[key]['p']:.3f}", col)])
     save(f, "coin_flip.png")
-def example():
-    r = np.random.default_rng(12); t = np.arange(391); w = lambda n: np.cumsum(r.normal(0, .028, n)); s = .012 + .75 * np.sqrt(t / 390); best = None
-    for _ in range(4000):
-        z = np.r_[0, w(390)] + np.interp(t, [0, 120, 300, 390], [0, .25, 1.45, 1.6]); k = np.arange(30, 361, 30); L = z[k] > s[k]
-        if L.sum() == 7 and L[-7:].all() and z.min() > -.3 and z[-1] > z[180] + .5: best = z; break
-    z = best; vol = 1 + 2 * ((t - 195) / 195)**2; vw = np.cumsum(z * vol) / np.cumsum(vol); e = k[z[k] > s[k]][0] + 1
-    f, a = plt.subplots(figsize=(11, 4.7)); f.subplots_adjust(left=.07, right=.86, top=.80, bottom=.09); head(f, "One day, step by step", "Illustration with a simulated price path, not real data.")
-    a.fill_between(t, -s, s, color="#8a8f98", alpha=.16, lw=0); a.plot(t, vw, color=SUB, lw=1.5); a.plot(t[:e + 1], z[:e + 1], color=BLUE); a.plot(t[e:], z[e:], color=ORANGE); a.scatter(k, z[k], s=22, color="white", edgecolor=INK, lw=1.1, zorder=4)
-    a.scatter([e, 390], [z[e], z[390]], s=70, color=ORANGE, edgecolor="white", lw=2, zorder=5); a.annotate("Breaks out of the band:\nbuy", (e, z[e]), xytext=(-105, 48), textcoords="offset points", arrowprops=dict(arrowstyle="-", color=SUB), color=INK); a.annotate("Close: sell", (390, z[390]), xytext=(9, 0), textcoords="offset points", va="center"); a.annotate("VWAP", (390, vw[390]), xytext=(9, 0), textcoords="offset points", va="center"); a.annotate("Noise band", (390, 0), xytext=(9, 0), textcoords="offset points", va="center")
-    a.text(6, s.max() * -.93, "Dots: the half-hourly checks", color=SUB); a.set_xlim(0, 390); a.set_xticks([0, 30, 90, 150, 210, 270, 330, 390], ["9:30", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"]); a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:+.1f}%" if v else "0%")); a.set_title("Price move since the open", fontsize=11, color=SUB, weight="normal"); save(f, "how_it_works.png")
+
 def ftmo():
-    d = pd.read_csv(RES / "readme_ftmo_replay.csv", parse_dates=["date"]); E = json.loads((RES / "readme_ftmo.json").read_text())["replay"]["events"]; f, (a, b) = plt.subplots(2, 1, figsize=(11, 7), sharex=True, gridspec_kw={"height_ratios": [1.45, 1], "hspace": .22}); f.subplots_adjust(left=.08, right=.92, top=.85, bottom=.06); head(f, "One FTMO account at a time, replayed on the out-of-sample days", "\\$100k 2-Step rules, \\$250k per trade. A new challenge is bought whenever an account is closed. One historical path, not a forecast.")
-    key = d.account.astype(str) + "-" + d.phase.astype(str); seg = (key != key.shift()).cumsum(); a.axhline(-10, color=SUB, lw=1.5, ls=(0, (4, 2.7))); a.text(d.date.iloc[3], -9.6, "Loss limit -10%", color=SUB, va="bottom"); a.axhline(0, color="#bdbdbd", lw=1)
-    for _, x in d.groupby(seg):
-        ph = x.phase.iloc[0]; a.plot(x.date, x.balance / 1e3, color=ORANGE if ph == 3 else BLUE)
-        if ph < 3: a.plot([x.date.iloc[0], x.date.iloc[-1]], [[10, 5][ph - 1]] * 2, color=SUB, lw=1.5, ls=(0, (4, 2.7)))
-    for day, n, _c in E:
-        t = pd.Timestamp(day)
-        if "closed" in n: i = d.index[d.date == t][0]; y = d.balance[i] / 1e3; a.scatter([t], [y], marker="X", s=95, color=RED, edgecolor="white", lw=1.2, zorder=5); a.annotate("closed: broke the\n5% daily limit" if n.endswith("3") else "closed", (t, y), xytext=(14, 36) if n.endswith("3") else (9, 5), textcoords="offset points", arrowprops=dict(arrowstyle="-", color=SUB) if n.endswith("3") else None)
-        if "passed" in n: a.annotate("passed" if n.endswith("1") else "funded", (t, 10 if n.endswith("1") else 5), xytext=(-6, 5), textcoords="offset points", ha="right")
-    a.set_ylim(-11.5, 12.5); a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:+.0f}%" if v else "0%")); a.set_title("Account profit at the end of each day, % of \\$100k", fontsize=11, color=SUB, weight="normal"); a.legend([plt.Line2D([], [], color=BLUE), plt.Line2D([], [], color=ORANGE), plt.Line2D([], [], color=SUB, lw=1.5, ls=(0, (4, 2.7)))], ["Challenge", "Funded", "Target or limit"], loc="lower right", bbox_to_anchor=(1, 1), ncol=3, frameon=False, borderaxespad=.1)
-    b.step(d.date, d.cash / 1e3, where="post", color=ORANGE); b.axhline(0, color="#bdbdbd", lw=1); b.annotate(f"${d.cash.iloc[-1]:,.0f}", (d.date.iloc[-1], d.cash.iloc[-1] / 1e3), xytext=(8, 0), textcoords="offset points", va="center"); b.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:.0f}k" if v else "$0")); b.set_title("Cash to the trader: payouts minus challenge fees", fontsize=11, color=SUB, weight="normal"); b.set_xlim(d.date.iloc[0], d.date.iloc[-1]); b.xaxis.set_major_locator(md.MonthLocator((1, 7))); b.xaxis.set_major_formatter(md.DateFormatter("%b %Y")); save(f, "ftmo_replay.png")
-for n in sys.argv[1:] or ["equity", "coin", "example", "ftmo"]: globals()[n]()
+    J = json.loads((RES / "ftmo_mc.json").read_text()); h = 7.4; f, top = sheet(h, "FTMO \\$100k 2-Step, Monte Carlo of cash to the trader", "10,000 simulated runs, one account at a time for three years. Payouts minus fees. \\$250k per trade."); g = f.add_gridspec(2, 1, hspace=.05, left=.018, right=.915, top=top, bottom=.058); A = None
+    for k, (key, n, col) in enumerate((("full", "Edge as measured out of sample", BLUE), ("half", "Half the measured edge", ORANGE))):
+        d = pd.read_csv(RES / f"ftmo_mc_{key}.csv"); a = f.add_subplot(g[k], sharex=A, sharey=A); A = A or a; x = d.day / 21; [a.plot(x, d[f"run{i}"], color=WHITE, lw=.5, alpha=.16, zorder=2.5) for i in range(1, 41)]
+        a.fill_between(x, d.p5, d.p95, color=col, alpha=.16, lw=0, zorder=2); a.fill_between(x, d.p25, d.p75, color=col, alpha=.30, lw=0, zorder=2.2); a.axhline(0, color=DIM, lw=.9, zorder=3); a.plot(x, d["mean"], color=GREEN, zorder=5); a.plot(x, d.p50, color=WHITE, lw=2, zorder=6)
+        right(a, lambda v: f"{'-' if v < 0 else ''}{abs(v)/1e3:.0f}K" if v else "0"); a.set_ylim(-14000, 68000); a.set_yticks(range(0, 60001, 20000)); a.set_xlim(0, 36.3); a.set_xticks(range(0, 37, 6), ["Start", *[f"{m} months" for m in range(6, 37, 6)]]); a.get_xticklabels()[0].set_ha("left"); a.get_xticklabels()[-1].set_ha("right")
+        e = d.iloc[-1]; z = J[key]; near = abs(e["mean"] - e.p50) < 7500; tag(a, e["mean"], usd(e["mean"]), GREEN, FRAME, dy=5.5 if near else 0); tag(a, e.p50, usd(e.p50), WHITE, FRAME, dy=-5.5 if near else 0); a.annotate("95th percentile " + usd(e.p95), (x.iloc[-1], e.p95), xytext=(-7, 7), textcoords="offset points", ha="right", va="bottom", color=TXT, fontsize=9.5, zorder=7, bbox=dict(boxstyle="square,pad=.15", fc=PANEL, ec="none", alpha=.8)); a.annotate("5th percentile " + usd(e.p5), (x.iloc[-1], e.p5), xytext=(-7, -8), textcoords="offset points", ha="right", va="top", color=TXT, fontsize=9.5, zorder=7, bbox=dict(boxstyle="square,pad=.15", fc=PANEL, ec="none", alpha=.8))
+        legend(a, [(n, "", WHITE), ("Median run", usd(e.p50), WHITE), ("Average run", usd(e["mean"]), GREEN), ("Ahead after 3 years", f"{100*z['ahead_after_1_2_3_years'][2]:.0f}%", col), ("Bands", "middle 50% and 90% of runs", col)])
+        if not k: plt.setp(a.get_xticklabels(), visible=False); a.spines["bottom"].set_visible(False)
+    save(f, "ftmo_monte_carlo.png")
+for n in sys.argv[1:] or ["equity", "coin", "ftmo"]: globals()[n]()

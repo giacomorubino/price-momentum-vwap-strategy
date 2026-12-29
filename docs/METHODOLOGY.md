@@ -61,6 +61,16 @@ A side study of 877 SPY crosses (`RESULT_speed.md`) found no sign that waiting u
 
 ## Prop firm simulation
 
+The three-year Monte Carlo (`src/ftmo_mc.py`) works as follows.
+
+- 10,000 runs of 756 trading days. Days come in 10-day blocks from the 804 out-of-sample days, keeping each day's profit, its worst point inside the day and its trades together.
+- Each run draws its own true edge from a normal distribution around the measured one (or half of it), with the measured edge's standard error of 1.9bp a day. At the measured edge, 5% of runs therefore have a true edge below zero; at half of it, 21%.
+- FTMO rules are checked every day against the worst point inside the day: 5% daily loss, 10% overall loss, targets of 10% and 5%, at least 4 trading days a phase. There is no time limit.
+- A funded account pays out every 10 trading days when in profit. The trader keeps 80% and gets the fee back with the first payout. Each payout arrives with probability 95%.
+- A closed account is replaced the next day for a new $635 fee.
+- A second version, written as a plain loop, matched the fast one exactly on 600 runs.
+- The edge is assumed to last for three years, and FTMO's rules to stay the same. Neither is guaranteed.
+
 Method, rules, other firms and what is left out: [PROP_FIRMS.md](PROP_FIRMS.md).
 
 ## Running it

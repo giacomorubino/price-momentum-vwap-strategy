@@ -13,8 +13,6 @@ Most intraday moves are noise. A few are the start of a trend. The strategy uses
    - Anything else: stay in cash.
 3. **Follow the move, then get out.** Hold while the breakout lasts, leave if a half-hourly check finds the price back inside, and close everything at 16:00.
 
-![A simulated day: the price leaves the noise band at 12:30, the strategy buys, holds, and sells at the close](docs/img/how_it_works.png)
-
 The rule comes from Zarattini, Aziz and Barbon (2024) and is applied here to QQQ without leverage. Exact definitions are in [PLAN_007.md](PLAN_007.md).
 
 ## Performance
@@ -57,7 +55,7 @@ The same rule was run on 10,000 made-up markets. Each keeps the real size of eve
 
 1 bp is 0.01%, or $1 for every $10,000 traded.
 
-![Growth of $100 over the backtest and out-of-sample periods, with drawdowns below](docs/img/equity_curve.png)
+![Growth of $100 after costs over the backtest and out-of-sample periods, with drawdowns below](docs/img/equity_curve.png)
 
 ![Distribution of 10,000 coin-flip results with the strategy marked, for the backtest and out-of-sample periods](docs/img/coin_flip.png)
 
@@ -98,17 +96,30 @@ One account is a long shot. Several, bought **one after another**, give the asym
 
 Running copies at the same time does not do this. They take the same trades, so they pass or fail together: four copies at half the edge still have a 22% chance of being ahead, with four fees at risk.
 
-![Replay of one FTMO account at a time over the out-of-sample days, with the cash received below](docs/img/ftmo_replay.png)
+### Three years of accounts, simulated
 
-This replays the OOS days in order. Four accounts were bought, two were funded, and the trader ended $19,435 ahead, all of it from payouts after June 2026. It is one historical path, so the tables above are the better guide.
+![Monte Carlo of cash to the trader over three years, for the measured edge and for half of it](docs/img/ftmo_monte_carlo.png)
 
-The simulation assumes a cost of 0.8 bp per round trip and that 95% of payouts owed arrive. It leaves out news restrictions, payout refusals and rule changes. Rules, method and other firms are in [docs/PROP_FIRMS.md](docs/PROP_FIRMS.md).
+Each of the 10,000 runs trades one account at a time and buys a new one whenever an account is closed. It draws its days in 10-day blocks from the out-of-sample period. It also draws its own true edge, because the measured edge is itself uncertain (+3.0 bp a day, give or take 1.9).
+
+| After three years | OOS edge | Half the edge |
+|---|---:|---:|
+| Chance of being ahead | 77% | 55% |
+| Median run | +$12,190 | +$1,721 |
+| Average run | +$17,939 | +$7,567 |
+| 5th to 95th percentile | -$4,445 to +$60,970 | -$6,350 to +$40,803 |
+| Accounts bought, on average | 4.6 | 5.8 |
+| Runs never paid | 15% | 33% |
+
+The median run spends most of its first year behind. After one year, 44% of runs are ahead at the measured edge and 28% at half of it.
+
+The simulations assume a cost of 0.8 bp per round trip and that 95% of payouts owed arrive. They leave out news restrictions, payout refusals and rule changes. Rules, method and other firms are in [docs/PROP_FIRMS.md](docs/PROP_FIRMS.md).
 
 ## Repository
 
 - [docs/METHODOLOGY.md](docs/METHODOLOGY.md): how the testing was done, how each statistic is computed, the full research log and the limits
 - `PLAN*.md`, `RESULT*.md`: each question, its rules fixed in advance, and what happened
-- `src/nb.py`: the strategy and its OOS test. `src/readme_stats.py`, `src/readme_plots.py`: the numbers and charts on this page. `src/prop_sim.py`: the challenge simulator
+- `src/nb.py`: the strategy and its OOS test. `src/readme_stats.py`, `src/readme_plots.py`: the numbers and charts on this page. `src/prop_sim.py`, `src/ftmo_mc.py`: the challenge simulators
 - `results/`: logs and daily results
 
 Needs Python 3.12, numpy, pandas, scipy, pyarrow and matplotlib. Price data is licensed from Massive (formerly Polygon) and LSEG, so it is not included. Setup notes and sources are in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
