@@ -34,8 +34,8 @@
   "corr_qqq_close_to_close": -0.08115091823752674,
   "net_at_half_bp_a_trip": 6.175774523319176,
   "sharpe_at_half_bp_a_trip": 1.7325601182033383,
-  "qqq_hold_sharpe_price_only": 0.9477915619680989,
-  "qqq_hold_max_dd": 0.3543917914146929,
+  "qqq_hold_sharpe_price_only": 0.6508880495655655,
+  "qqq_hold_max_dd": 0.3561721824797649,
   "without_best_1pct_bp": 2.6141721177719073
  },
  "oos": {
@@ -73,8 +73,8 @@
   "corr_qqq_close_to_close": -0.029097450826633835,
   "net_at_half_bp_a_trip": 3.2504413346900582,
   "sharpe_at_half_bp_a_trip": 0.981576246672199,
-  "qqq_hold_sharpe_price_only": 0.9100945049071493,
-  "qqq_hold_max_dd": 0.23724139930587484,
+  "qqq_hold_sharpe_price_only": 1.01905058243905,
+  "qqq_hold_max_dd": 0.22883303677342814,
   "without_best_1pct_bp": -0.15412911202384752
  }
 }

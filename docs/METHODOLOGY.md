@@ -54,7 +54,7 @@ A side study of 877 SPY crosses (`RESULT_speed.md`) found no sign that waiting u
 - The out-of-sample data is spent. No variation of the noise band should be tested on it.
 - The best 8 out-of-sample days made all of the profit. One day, 9 April 2025, made about a third.
 - The same rule on SPY to mid-August 2026 made about nothing (+0.15bp a day).
-- Holding QQQ had about the same out-of-sample Sharpe (0.91, before dividends), with a deeper worst fall (24%).
+- Holding QQQ had a higher out-of-sample Sharpe (1.02 against 0.91, before dividends), with a deeper worst fall (23% against 10%).
 - At 3bp a day, proving the edge on new days would take about nine years.
 - Fills are assumed, not real. No order has ever been sent.
 - This is research, not investment advice.
