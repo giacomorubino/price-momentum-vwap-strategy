@@ -31,8 +31,14 @@ elif mode == "coin":
 elif mode == "ftmo":
     import prop_sim as p, ftmo_mc as mc
     h = p.history()["noise band, final test"]; F = p.FIRMS["FTMO 2-Step 100K"]; Z = mc.SIZE; out = {}; D = mc.prep(h)
-    for e in ("full", "half", "none"):
-        a = p.run(F, h, Z, e); L = p.run.last; a["p_lose_fee"] = float((L <= -F["fee"] + 1).mean()); a["avg_win"] = float(L[L > 0].mean()); rng = np.random.default_rng(17); dr = mc.draw(D, {"full": 1., "half": .5, "none": 0.}[e] * D[3], rng, 20000); a["at_most"] = {k: [float((c > 0).mean()), float(np.median(c)), float(c.mean()), float((c <= -k * F["fee"] + 1).mean()), float(b.mean())] for k in (1, 2, 4, 6) for C, b, _f, _p in [mc.run(D, *dr, most=k)] for c in [C[:, -1]]}; out[e] = a; np.savetxt(q.RES / f"readme_ftmo_{e}.csv", L, fmt="%.0f")
+    for e, share in (("full", 1.), ("half", .5), ("none", 0.)):
+        # 100,000 accounts: five batches of 20,000 from prop_sim. at_most: up to k accounts, one after another, inside the same three years (ftmo_mc)
+        B = [(p.run(F, h, Z, e, seed), p.run.last) for seed in range(7, 12)]; L = np.concatenate([b[1] for b in B]); a = {k: float(np.mean([b[0][k] for b in B])) for k in ("size", "p_pass", "p_paid", "cost", "ev", "months", "paid_if_pass")}; a |= {"accounts": len(L), "se": float(L.std() / len(L)**.5), "median": float(np.median(L)), "p95": float(np.percentile(L, 95)), "p_profit": float((L > 0).mean()), "p_lose_fee": float((L <= -F["fee"] + 1).mean()), "avg_win": float(L[L > 0].mean())}
+        S = {k: [] for k in (1, 2, 4, 6)}; n = {k: [] for k in S}
+        for seed in range(17, 22):
+            dr = mc.draw(D, share * D[3], np.random.default_rng(seed), 20000)
+            for k in S: C, bought, _f, _p = mc.run(D, *dr, most=k); S[k].append(C[:, -1]); n[k].append(bought.mean())
+        a["at_most"] = {k: {"ahead": float((c > 0).mean()), "median": float(np.median(c)), "mean": float(c.mean()), "se": float(c.std() / len(c)**.5), "lose_every_fee": float((c <= -k * F["fee"] + 1).mean()), "bought": float(np.mean(n[k]))} for k in S for c in [np.concatenate(S[k])]}; out[e] = a; np.savetxt(q.RES / f"readme_ftmo_{e}.csv", L[:20000], fmt="%.0f"); print(e, json.dumps(a, indent=1), flush=True)
     g, w, t = h; X = (g - t * F["cost"]) * Z / 10; W = np.minimum(w - t * F["cost"], g - t * F["cost"]) * Z / 10; W = np.where(t > 0, W, 0); u = pd.read_csv(q.RES / "nb_final_days.csv").date; bal, ph, days, npay, clock, cash, att = 0., 1, 0, 0, 0, -F["fee"], 1; rows, ev = [], [[u[0], "start", 1]]
     for i in range(len(X)):
         shown = (att, ph)
