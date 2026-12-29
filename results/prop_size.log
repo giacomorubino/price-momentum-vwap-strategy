@@ -86,4 +86,40 @@ earlier days, edge none
   $100k x4               ahead  25% median   -2540 mean    -217 paid  34% lose every fee  62% ahead after 1 year  10%
   $200k x2, same money   ahead  17% median   -2540 mean     -98 paid  19% lose every fee  81% ahead after 1 year   9%
   $200k x4, double       ahead  25% median   -5080 mean    -434 paid  34% lose every fee  62% ahead after 1 year  10%
+later days, edge full | four fees, $2,540 | check against ftmo_mc, largest gap 0.0
+  one at a time        mean  +19510 (se 198) median  +15058 ahead  81% lose all four   7% best 5% above  +58334
+  four at once         mean  +63807 (se 807) median  +29556 ahead  64% lose all four  36% best 5% above +229492
+  one a quarter        mean  +55417 (se 676) median  +28671 ahead  75% lose all four  21% best 5% above +197472
+  rest after phase 1   mean  +53231 (se 704) median  +21530 ahead  71% lose all four  22% best 5% above +202741
+  rest after payout    mean  +45188 (se 628) median  +14135 ahead  76% lose all four   7% best 5% above +182241
+later days, edge half | four fees, $2,540 | check against ftmo_mc, largest gap 0.0
+  one at a time        mean  +10105 (se 153) median   +4062 ahead  62% lose all four  19% best 5% above  +42126
+  four at once         mean  +30081 (se 575) median   -2540 ahead  43% lose all four  56% best 5% above +160682
+  one a quarter        mean  +26351 (se 479) median   +2531 ahead  55% lose all four  40% best 5% above +134821
+  rest after phase 1   mean  +24632 (se 485) median    +824 ahead  52% lose all four  38% best 5% above +135337
+  rest after payout    mean  +20195 (se 418) median   +2149 ahead  57% lose all four  19% best 5% above +115046
+later days, edge none | four fees, $2,540 | check against ftmo_mc, largest gap 0.0
+  one at a time        mean   +1723 (se 70) median   -1270 ahead  37% lose all four  33% best 5% above  +16920
+  four at once         mean   +3407 (se 186) median   -2540 ahead  19% lose all four  81% best 5% above  +39554
+  one a quarter        mean   +3288 (se 148) median   -2540 ahead  28% lose all four  65% best 5% above  +30736
+  rest after phase 1   mean   +2666 (se 142) median   -2540 ahead  28% lose all four  57% best 5% above  +27229
+  rest after payout    mean   +2054 (se 107) median   -1497 ahead  33% lose all four  33% best 5% above  +17039
+earlier days, edge full | four fees, $2,540 | check against ftmo_mc, largest gap 0.0
+  one at a time        mean  +10946 (se 150) median   +5992 ahead  68% lose all four  24% best 5% above  +42009
+  four at once         mean  +16963 (se 420) median   -2540 ahead  33% lose all four  67% best 5% above +112107
+  one a quarter        mean  +16148 (se 348) median    +526 ahead  52% lose all four  43% best 5% above  +91279
+  rest after phase 1   mean  +15046 (se 363) median   -1149 ahead  46% lose all four  47% best 5% above  +96563
+  rest after payout    mean  +14888 (se 321) median   +2939 ahead  63% lose all four  24% best 5% above  +84367
+earlier days, edge half | four fees, $2,540 | check against ftmo_mc, largest gap 0.0
+  one at a time        mean   +4837 (se 108) median    -404 ahead  49% lose all four  41% best 5% above  +28313
+  four at once         mean   +7271 (se 272) median   -2540 ahead  22% lose all four  78% best 5% above  +64987
+  one a quarter        mean   +6997 (se 227) median   -2540 ahead  34% lose all four  60% best 5% above  +51545
+  rest after phase 1   mean   +6337 (se 228) median   -2540 ahead  33% lose all four  59% best 5% above  +52690
+  rest after payout    mean   +6129 (se 194) median    -902 ahead  45% lose all four  41% best 5% above  +41597
+earlier days, edge none | four fees, $2,540 | check against ftmo_mc, largest gap 0.0
+  one at a time        mean    -292 (se 45) median   -2540 ahead  25% lose all four  62% best 5% above   +9484
+  four at once         mean    -293 (se 95) median   -2540 ahead   9% lose all four  91% best 5% above  +13000
+  one a quarter        mean    -301 (se 76) median   -2540 ahead  16% lose all four  79% best 5% above  +10595
+  rest after phase 1   mean    -360 (se 72) median   -2540 ahead  18% lose all four  74% best 5% above   +8725
+  rest after payout    mean    -298 (se 57) median   -2540 ahead  24% lose all four  62% best 5% above   +8205
 [finished]
