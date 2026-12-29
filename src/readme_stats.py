@@ -29,10 +29,10 @@ elif mode == "coin":
         out[k] = {"markets": len(c), "strategy_gross_bp": g, "coin_mean": float(c.mean()), "coin_sd": float(c.std()), "coin_p95": float(np.percentile(c, 95)), "coin_max": float(c.max()), "beaten": float((c < g).mean()), "p": float((1 + (c >= g - 1e-9).sum()) / (len(c) + 1))}; pd.Series(c).round(4).to_csv(q.RES / f"readme_coin_{k}.csv", index=False, header=["gross_bp"])
     (q.RES / "readme_coin.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
 elif mode == "ftmo":
-    import prop_sim as p
-    h = p.history()["noise band, final test"]; F = p.FIRMS["FTMO 2-Step 100K"]; Z = 250; out = {}; rng = np.random.default_rng(17)
+    import prop_sim as p, ftmo_mc as mc
+    h = p.history()["noise band, final test"]; F = p.FIRMS["FTMO 2-Step 100K"]; Z = mc.SIZE; out = {}; D = mc.prep(h)
     for e in ("full", "half", "none"):
-        a = p.run(F, h, Z, e); L = p.run.last; a["p_lose_fee"] = float((L <= -F["fee"] + 1).mean()); a["avg_win"] = float(L[L > 0].mean()); a["in_turn"] = {k: [float((T > 0).mean()), float(np.median(T)), float(T.mean()), float((T <= -k * F["fee"] + 1).mean())] for k in (1, 2, 3, 4, 6) for T in [rng.choice(L, (20000, k)).sum(1)]}; a["copies4"] = [float((L > 0).mean()), float(np.median(4 * L)), float(4 * L.mean()), float((L <= -F["fee"] + 1).mean())]; out[e] = a; np.savetxt(q.RES / f"readme_ftmo_{e}.csv", L, fmt="%.0f")
+        a = p.run(F, h, Z, e); L = p.run.last; a["p_lose_fee"] = float((L <= -F["fee"] + 1).mean()); a["avg_win"] = float(L[L > 0].mean()); rng = np.random.default_rng(17); dr = mc.draw(D, {"full": 1., "half": .5, "none": 0.}[e] * D[3], rng, 20000); a["at_most"] = {k: [float((c > 0).mean()), float(np.median(c)), float(c.mean()), float((c <= -k * F["fee"] + 1).mean()), float(b.mean())] for k in (1, 2, 4, 6) for C, b, _f, _p in [mc.run(D, *dr, most=k)] for c in [C[:, -1]]}; out[e] = a; np.savetxt(q.RES / f"readme_ftmo_{e}.csv", L, fmt="%.0f")
     g, w, t = h; X = (g - t * F["cost"]) * Z / 10; W = np.minimum(w - t * F["cost"], g - t * F["cost"]) * Z / 10; W = np.where(t > 0, W, 0); u = pd.read_csv(q.RES / "nb_final_days.csv").date; bal, ph, days, npay, clock, cash, att = 0., 1, 0, 0, 0, -F["fee"], 1; rows, ev = [], [[u[0], "start", 1]]
     for i in range(len(X)):
         shown = (att, ph)
