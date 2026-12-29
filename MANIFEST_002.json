@@ -1,0 +1,8 @@
+{
+ "locked": "2026-12-29T12:32:23",
+ "sha256": {
+  "PLAN_002.md": "f0e8d0611a33fef38c870f1f09031b5e4917e47eda5070d97ce826c5d67ac093",
+  "src/gap.py": "b27f55c53ebd51ee1ba2c87c1d025dee8f01d8d89a8ef0135fe296bb03db9c91",
+  "src/features.py": "f3ad8e0bd4fb94ab99d345b11b910b4d91006831f5558d462a1b2235bc0d816e"
+ }
+}

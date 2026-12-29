@@ -1,0 +1,14 @@
+days 4530 usable 4468 first 2007-02-02 last 2024-12-31 | usable per year {2007: 227, 2008: 250, 2009: 250, 2010: 251, 2011: 251, 2012: 247, 2013: 249, 2014: 248, 2015: 250, 2016: 251, 2017: 249, 2018: 248, 2019: 248, 2020: 251, 2021: 251, 2022: 250, 2023: 248, 2024: 249}
+bar stamps: mean volume 9:29 111176, 9:30 976011, 15:59 2443995, 16:00 (closing auction) col excluded
+15:59 bar vs official close: median gap 1.07 bp, 99th pct 41.8 bp
+        vix   econ   fomc    gap  pmvol  cross  er_sofar  vol_sofar   dist    ER1    ER5
+mean  2.917  0.094  0.032  0.635 -0.172  1.548     0.133     -0.044  0.635  0.140  0.313
+std   0.366  0.292  0.175  0.395  0.636  0.742     0.099      0.339  0.395  0.103  0.220
+min   2.213  0.000  0.000  0.000 -2.991  0.000     0.000     -1.556  0.000  0.000  0.000
+max   4.415  1.000  1.000  2.690  2.555  3.045     0.602      1.447  2.238  0.683  1.000
+leakage tests passed: 6 random days x 2 cut-offs
+no link: share of p<=.05 0.042, p<=.10 0.075 (want about .05, .10)
+planted correlation 0.05: rule 1 finds it 8/40 times
+planted correlation 0.1: rule 1 finds it 36/40 times
+ALL CHECKS PASSED
+[finished]

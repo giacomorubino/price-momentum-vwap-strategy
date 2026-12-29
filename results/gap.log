@@ -1,0 +1,31 @@
+
+=== A. ALL DAYS 2007-2024: 4469 days
+rank corr +0.0212 (TREND)  time-shift p 0.1616  coin-flip p 0.1918 | without biggest 1%: +0.0175 p 0.2619
+best-side trade: gross +1.14bp/day, net +0.11bp/day (t +0.18, Sharpe +0.04), right side 50.7% of days
+by year {2007: -0.007, 2008: 0.071, 2009: -0.024, 2010: 0.134, 2011: 0.035, 2012: 0.066, 2013: 0.056, 2014: 0.047, 2015: -0.055, 2016: -0.116, 2017: -0.026, 2018: 0.032, 2019: -0.09, 2020: 0.032, 2021: 0.147, 2022: 0.113, 2023: -0.015, 2024: 0.003} same sign 11/18
+GATES {'1 time-shift': False, '2 coin-flip': False, '3 pays costs': True, '4 not a few big days': False, '5 consistent': False} => FAIL
+
+=== B. MAY 2022-DEC 2024: 665 days
+rank corr -0.0059 (FADE)  time-shift p 0.8644  coin-flip p 0.9092 | without biggest 1%: -0.0030 p 0.8750
+best-side trade: gross +0.53bp/day, net -0.19bp/day (t -0.17, Sharpe -0.11), right side 48.4% of days
+by year {2022: 0.016, 2023: -0.015, 2024: 0.003} same sign 1/3
+GATES {'1 time-shift': False, '2 coin-flip': False, '3 pays costs': False, '4 not a few big days': False, '5 consistent': False} => FAIL
+
+=== MAGNET TEST: does price touch VWAP between 3:05 and 3:55?
+all: real 37.5%  coin-flip 40.6% (95% range 39.5-41.8%)
+2007-Apr 2022: real 38.1%  coin-flip 41.3% (95% range 40.1-42.6%)
+May 2022-2024: real 34.6%  coin-flip 36.7% (95% range 33.5-39.8%)
+
+=== SECONDARY (rank corr, time-shift p)
+vwap    {'all': (0.021, np.float64(0.156)), 'pre May 2022': (0.027, np.float64(0.107)), 'since May 2022': (-0.006, np.float64(0.903))}
+twap    {'all': (0.02, np.float64(0.179)), 'pre May 2022': (0.025, np.float64(0.108)), 'since May 2022': (-0.004, np.float64(0.933))}
+open    {'all': (0.004, np.float64(0.812)), 'pre May 2022': (0.003, np.float64(0.833)), 'since May 2022': (0.006, np.float64(0.866))}
+pclose  {'all': (0.011, np.float64(0.443)), 'pre May 2022': (0.002, np.float64(0.885)), 'since May 2022': (0.063, np.float64(0.105))}
+VWAP gap holding today's move constant, all: +0.030 (p 0.051)
+VWAP gap holding today's move constant, pre May 2022: +0.038 (p 0.022)
+VWAP gap holding today's move constant, since May 2022: -0.013 (p 0.764)
+same-day options days +0.050 (n 839, p 0.177) vs none +0.008 (n 581, p 0.835); difference z +0.78
+fade earns, gross bp/day, all: above VWAP -1.24, below -0.99 | {'small': -1.13, 'medium': -1.04, 'large': -1.23} | to 3:30 rank corr +0.025
+fade earns, gross bp/day, pre May 2022: above VWAP -1.56, below -1.23 | {'small': -1.15, 'medium': -1.08, 'large': -2.05} | to 3:30 rank corr +0.015
+fade earns, gross bp/day, since May 2022: above VWAP +0.71, below +0.31 | {'small': -1.05, 'medium': 2.65, 'large': 0.0} | to 3:30 rank corr +0.082
+[finished]

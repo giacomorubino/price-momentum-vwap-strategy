@@ -1,0 +1,35 @@
+QQQ 1-minute, 2024-01-01 -> 2026-12-28, adjusted=false
+
+    2024-01-01..2024-01-31   17,918 bars
+    2024-02-01..2024-02-29   16,893 bars
+    2024-03-01..2024-03-31   17,022 bars
+    2024-04-01..2024-04-30   18,857 bars
+    2024-05-01..2024-05-31   17,523 bars
+    2024-06-01..2024-06-30   15,490 bars
+    2024-07-01..2024-07-31   18,337 bars
+    2024-08-01..2024-08-31   18,765 bars
+    2024-09-01..2024-09-30   16,878 bars
+    2024-10-01..2024-10-31   19,220 bars
+    2024-11-01..2024-11-30   16,619 bars
+    2024-12-01..2024-12-31   17,177 bars
+  2024:   210,699 rows  252 sessions (249 full, 0 half)  3 DEFECTIVE
+  2025: exists, skipping (--force to refetch)
+  2026: exists, skipping (--force to refetch)
+
+daily: 750 sessions  2024-01-02 -> 2026-12-27
+
+TOTAL 448,293 rows over 750 sessions
+
+half-days (early closes) detected: 0 — expect ~3/yr: July 3, day after Thanksgiving, December 24
+
+DEFECTIVE sessions: 8  (1.07% of sessions)
+    2024-07-03  347 bars  09:30-15:59
+    2024-11-29  313 bars  09:30-15:59
+    2024-12-24  314 bars  09:30-15:59
+    2025-07-03  364 bars  09:30-15:59
+    2025-11-28  381 bars  09:30-15:59
+    2025-12-24  335 bars  09:30-15:59
+    2026-11-27  387 bars  09:30-15:59
+    2026-12-24  378 bars  09:30-15:59
+EXIT 0
+[finished]

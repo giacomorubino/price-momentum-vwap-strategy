@@ -1,0 +1,21 @@
+
+=== SPY whole day, 2007-01-03 to 2024-12-31, 4490 days, round trips a day 17.5
+all              FOLLOW gross +5.03 (t +3.7) | after 1 cent -4.23 (t -3.0) | FADE after 1 cent -14.29 (t -11.1) | days won 49.5% | cost 9.26bp
+2007-Apr 2022    FOLLOW gross +5.24 (t +3.6) | after 1 cent -4.97 (t -3.2) | FADE after 1 cent -15.46 (t -11.0) | days won 49.2% | cost 10.21bp
+since May 2022   FOLLOW gross +3.81 (t +1.2) | after 1 cent +0.04 (t +0.0) | FADE after 1 cent -7.57 (t -2.3) | days won 51.1% | cost 3.77bp
+ex 2008, 2020    FOLLOW gross +2.75 (t +2.2) | after 1 cent -6.37 (t -4.9) | FADE after 1 cent -11.86 (t -10.1) | days won 48.7% | cost 9.11bp
+gross by part of day, all: {'9:31-10': '+0.39 (t +0.8)', '10-11': '+0.44 (t +0.8)', '11-12': '+0.28 (t +0.6)', '12-1': '+0.05 (t +0.1)', '1-2': '-0.11 (t -0.2)', '2-3': '+0.74 (t +1.4)', '3-3:55': '+1.40 (t +2.3)', '3:55-4': '+1.85 (t +7.8)'}
+gross by part of day, since May 2022: {'9:31-10': '-1.77 (t -1.6)', '10-11': '+1.79 (t +1.2)', '11-12': '+0.89 (t +0.7)', '12-1': '-0.25 (t -0.3)', '1-2': '+1.37 (t +1.3)', '2-3': '+0.99 (t +0.9)', '3-3:55': '-1.05 (t -0.9)', '3:55-4': '+1.84 (t +4.0)'}
+gross by year {2007: 1.2, 2008: 33.7, 2009: -5.8, 2010: 5.8, 2011: 5.2, 2012: 3.2, 2013: -0.3, 2014: 4.5, 2015: 2.0, 2016: 1.1, 2017: -2.0, 2018: 4.6, 2019: -3.1, 2020: 12.8, 2021: 6.6, 2022: 14.1, 2023: 3.0, 2024: 3.7}
+best 1% of days give 77% of gross profit
+
+=== QQQ whole day, 2018-01-02 to 2023-09-28, 1434 days, round trips a day 15.8
+all              FOLLOW gross +15.63 (t +5.3) | after 1 cent +9.07 (t +3.0) | FADE after 1 cent -22.20 (t -7.7) | days won 55.9% | cost 6.56bp
+2007-Apr 2022    FOLLOW gross +17.59 (t +5.4) | after 1 cent +10.55 (t +3.2) | FADE after 1 cent -24.63 (t -7.8) | days won 56.0% | cost 7.04bp
+since May 2022   FOLLOW gross +9.64 (t +1.5) | after 1 cent +4.54 (t +0.7) | FADE after 1 cent -14.75 (t -2.3) | days won 55.5% | cost 5.10bp
+ex 2008, 2020    FOLLOW gross +12.78 (t +4.0) | after 1 cent +6.15 (t +1.9) | FADE after 1 cent -19.40 (t -6.3) | days won 55.5% | cost 6.63bp
+gross by part of day, all: {'9:31-10': '+1.77 (t +1.4)', '10-11': '+2.41 (t +1.8)', '11-12': '+3.28 (t +3.0)', '12-1': '-0.44 (t -0.5)', '1-2': '+2.01 (t +2.1)', '2-3': '-0.32 (t -0.3)', '3-3:55': '+5.11 (t +4.6)', '3:55-4': '+1.80 (t +3.8)'}
+gross by part of day, since May 2022: {'9:31-10': '+0.12 (t +0.0)', '10-11': '+2.81 (t +0.9)', '11-12': '+3.15 (t +1.3)', '12-1': '-3.35 (t -1.7)', '1-2': '+5.68 (t +3.0)', '2-3': '-1.64 (t -0.7)', '3-3:55': '-0.12 (t -0.1)', '3:55-4': '+2.99 (t +3.7)'}
+gross by year {2018: 16.6, 2019: 5.4, 2020: 29.1, 2021: 10.6, 2022: 21.0, 2023: 9.4}
+best 1% of days give 25% of gross profit
+[finished]

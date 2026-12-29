@@ -1,0 +1,13 @@
+QQQ drift at QQQ crosses                                   +0.311bp (t +9.2), 21865 cases
+SPY drift at QQQ-only crosses, QQQ's direction             +0.179bp (t +6.0), 17271 cases
+QQQ drift at SPY-only crosses, SPY's direction             +0.148bp (t +4.7), 19408 cases
+Placebo: matched minutes with no cross, bar's direction    +0.080bp (t +20.1), 21865 cases
+QQQ drift at crosses beyond the placebo                    +0.230bp (t +6.9), 21865 cases
+2018 cents +0.20  bp +0.118
+2019 cents +0.27  bp +0.138
+2020 cents +1.09  bp +0.468
+2021 cents +1.11  bp +0.325
+2022 cents +1.70  bp +0.529
+2023 cents +0.94  bp +0.301
+official-price check, open years: first open worst [0.   0.   0.   0.   0.57] bp; last close worst [19.45 20.59 29.97 42.18 83.87] bp; missing 0
+[finished]

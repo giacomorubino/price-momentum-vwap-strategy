@@ -1,0 +1,3 @@
+A all days: time-shift false alarms 0.0400, simple formula 0.0400, want .0250 (chance range .020-.030)
+B since May 2022: time-shift false alarms 0.0345, simple formula 0.0335, want .0250 (chance range .020-.030)
+[finished]

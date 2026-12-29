@@ -1,0 +1,26 @@
+paper check, QQQ 2018-01-02 to 2023-09-28: total return 675% (published 671%), 23370 trades, 16.3 a day
+
+=== FLIPS, 4490 days
+trend: long above, short below gross +3.25bp/day (t +4.86) | after 1 cent +1.82 (t +2.68, Sharpe +0.64) | with +0.5bp +0.47 | round trips/day 2.70, days won 51.1%, days traded 100%
+   since May 2022              gross +0.79bp/day (t +0.62) | after 1 cent +0.21 (t +0.17, Sharpe +0.10) | with +0.5bp -1.10 | round trips/day 2.63, days won 51.2%, days traded 100%
+fade: short above, long below  gross -3.25bp/day (t -4.86) | after 1 cent -4.68 (t -7.11, Sharpe -1.68) | with +0.5bp -6.03 | round trips/day 2.70, days won 48.9%, days traded 100%
+   since May 2022              gross -0.79bp/day (t -0.62) | after 1 cent -1.37 (t -1.08, Sharpe -0.67) | with +0.5bp -2.68 | round trips/day 2.63, days won 48.8%, days traded 100%
+coin-flip p 0.0010 (coin-flip 95% range -1.21 to +1.27bp/day) | without biggest 1% t +4.31 | by year {2007: 4.61, 2008: 19.56, 2009: -5.34, 2010: 5.86, 2011: 4.68, 2012: 2.09, 2013: 1.01, 2014: 2.73, 2015: 2.14, 2016: -1.63, 2017: 0.11, 2018: 4.99, 2019: -1.57, 2020: 7.63, 2021: 1.85, 2022: 8.09, 2023: 2.44, 2024: -0.82}, same sign 14/18
+GATES {'1 coin-flip': True, '2 after 1 cent': True, '3 not a few big days': True, '4 years': True, '5 since May 2022': True} => PASS
+
+=== BANDS, fade at 2 deviations, 4490 days
+as stated                      gross -1.84bp/day (t -4.67) | after 1 cent -2.01 (t -5.08, Sharpe -1.20) | with +0.5bp -2.16 | round trips/day 0.30, days won 46.2%, days traded 29%
+   since May 2022              gross -0.48bp/day (t -0.75) | after 1 cent -0.54 (t -0.85, Sharpe -0.52) | with +0.5bp -0.68 | round trips/day 0.28, days won 49.7%, days traded 26%
+coin-flip p 0.0010 (coin-flip 95% range -0.66 to +0.65bp/day) | without biggest 1% t -3.22 | by year {2007: -2.02, 2008: -11.61, 2009: -0.21, 2010: -2.0, 2011: -0.34, 2012: -0.47, 2013: -0.57, 2014: -0.55, 2015: -1.28, 2016: 0.04, 2017: -0.46, 2018: -3.99, 2019: 0.59, 2020: -3.87, 2021: -2.49, 2022: -3.06, 2023: -0.39, 2024: -0.35}, same sign 2/18
+GATES {'1 coin-flip': True, '2 after 1 cent': False, '3 not a few big days': False, '4 years': False, '5 since May 2022': False} => FAIL
+
+=== SECONDARY
+flips after first cross only   gross +0.57bp/day (t +1.56) | after 1 cent -0.34 (t -0.91, Sharpe -0.22) | with +0.5bp -1.19 | round trips/day 1.70, days won 47.2%, days traded 39%
+flips, one minute later        gross +3.18bp/day (t +4.63) | after 1 cent +1.77 (t +2.54, Sharpe +0.60) | with +0.5bp +0.43 | round trips/day 2.67, days won 51.7%, days traded 100%
+flips, hlc3 VWAP               gross +2.98bp/day (t +4.50) | after 1 cent +1.50 (t +2.23, Sharpe +0.53) | with +0.5bp +0.10 | round trips/day 2.81, days won 51.0%, days traded 100%
+bands, one minute later        gross -1.79bp/day (t -4.64) | after 1 cent -1.95 (t -5.06, Sharpe -1.20) | with +0.5bp -2.11 | round trips/day 0.30, days won 45.4%, days traded 29%
+bands, hlc3 VWAP               gross -2.10bp/day (t -5.19) | after 1 cent -2.29 (t -5.65, Sharpe -1.34) | with +0.5bp -2.46 | round trips/day 0.35, days won 46.7%, days traded 33%
+bands at 1                     gross -1.18bp/day (t -2.65) | after 1 cent -1.69 (t -3.81, Sharpe -0.90) | with +0.5bp -2.17 | round trips/day 0.95, days won 44.4%, days traded 84%
+bands at 1.5                   gross -2.13bp/day (t -4.57) | after 1 cent -2.46 (t -5.28, Sharpe -1.25) | with +0.5bp -2.77 | round trips/day 0.62, days won 45.6%, days traded 57%
+bands at 2.5                   gross -0.60bp/day (t -2.39) | after 1 cent -0.66 (t -2.62, Sharpe -0.62) | with +0.5bp -0.71 | round trips/day 0.10, days won 45.3%, days traded 10%
+[finished]

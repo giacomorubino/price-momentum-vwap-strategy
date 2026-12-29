@@ -1,0 +1,9 @@
+{
+ "locked": "2026-12-29T15:27:12",
+ "winner": "6 noise band",
+ "sha256": {
+  "MANIFEST_006.json": "43c29703978dd098793943c691d06def6d7fdb9f91daa4e8efe5488b6ac06a11",
+  "six_stage0.json": "5940669a381ccc58324a1017df71a3337f713bd527a5ac2c1be679b123453cf5",
+  "six_stage1.json": "1ce4aa08db3540707d10faaefc32f95396dd246c83e3c006f29a493f4084a2eb"
+ }
+}

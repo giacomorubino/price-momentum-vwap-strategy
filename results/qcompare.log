@@ -1,0 +1,5 @@
+same list of days: True 1430 1430
+largest difference in any day: result 1.0e-10 bp, average-fill result 8.6e-11 bp, round trips 0.0e+00
+open-year days failing the price check: []
+worst overshoot above official high / below official low, %: [0. 0. 0.] [0. 0. 0.]
+[finished]

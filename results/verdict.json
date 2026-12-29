@@ -1,0 +1,28 @@
+{
+ "ROUND 1 (before the open)": {
+  "gates": {
+   "1 beats simple guesses": true,
+   "2 beats coin-flip market": false,
+   "3 choppy or not": false,
+   "4 not price bounce (ER5)": false,
+   "5 not one lucky spell": false
+  },
+  "skill": 0.0012269048057735876,
+  "rho": 0.02624663634971915,
+  "bacc": 0.5130263027446673,
+  "skill5": -0.001595317217457204
+ },
+ "ROUND 2 (by 2:55pm)": {
+  "gates": {
+   "1 beats simple guesses": false,
+   "2 beats coin-flip market": false,
+   "3 choppy or not": false,
+   "4 not price bounce (ER5)": false,
+   "5 not one lucky spell": false
+  },
+  "skill": -0.0006699451281537705,
+  "rho": 0.018603930125896985,
+  "bacc": 0.5048580765212352,
+  "skill5": -0.0032373668271412637
+ }
+}

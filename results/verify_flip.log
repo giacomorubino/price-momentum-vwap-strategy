@@ -1,0 +1,14 @@
+days 4490 | flips +3.25 (t +4.9) round trips 2.7 | bands -1.84 (t -4.7) 0.3
+
+WHERE IN THE HOUR (gross bp/day): 3:00-3:05, 3:05-3:30, 3:30-3:55, 3:55-4:00
+all                    total +3.25 (t +4.9), net of 1c +1.82 (t +2.7) | +0.36 (t +2.1) +0.23 (t +0.6) +0.82 (t +1.9) +1.85 (t +7.8) | hold 3pm side to 4pm, no flips +2.39 (t +3.2) | side of yesterday's close, no flips +2.47 (t +3.3)
+2007-Apr 2022          total +3.68 (t +4.9), net of 1c +2.10 (t +2.7) | +0.30 (t +1.6) +0.26 (t +0.6) +1.27 (t +2.6) +1.85 (t +7.0) | hold 3pm side to 4pm, no flips +2.65 (t +3.1) | side of yesterday's close, no flips +2.55 (t +3.0)
+May 2022-2024          total +0.79 (t +0.6), net of 1c +0.21 (t +0.2) | +0.68 (t +1.8) +0.07 (t +0.1) -1.80 (t -2.1) +1.84 (t +4.0) | hold 3pm side to 4pm, no flips +0.92 (t +0.7) | side of yesterday's close, no flips +2.00 (t +1.5)
+without 2008           total +2.29 (t +4.0), net of 1c +0.92 (t +1.6) | +0.24 (t +1.5) +0.12 (t +0.4) +0.43 (t +1.1) +1.49 (t +7.0) | hold 3pm side to 4pm, no flips +2.06 (t +3.4) | side of yesterday's close, no flips +1.61 (t +2.6)
+without 2008 and 2020  total +1.95 (t +3.6), net of 1c +0.55 (t +1.0) | +0.21 (t +1.3) +0.05 (t +0.2) +0.26 (t +0.7) +1.43 (t +7.1) | hold 3pm side to 4pm, no flips +1.66 (t +2.9) | side of yesterday's close, no flips +1.37 (t +2.4)
+2023-2024              total +0.80 (t +0.7), net of 1c +0.25 (t +0.2) | +0.48 (t +1.4) +0.22 (t +0.3) -1.27 (t -1.5) +1.37 (t +2.9) | hold 3pm side to 4pm, no flips +1.26 (t +1.0) | side of yesterday's close, no flips +2.14 (t +1.8)
+
+trades 12137: won 27.7%, average win +26.9bp, average loss -8.8bp, average trade +1.20bp
+best 45 days (1 pct) give 74% of all gross profit
+lock intact: True
+[finished]

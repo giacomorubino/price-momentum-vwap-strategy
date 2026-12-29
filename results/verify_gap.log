@@ -1,0 +1,9 @@
+days 4468
+all: corr +0.0212 p 0.1971 | without biggest 1% +0.0175 p 0.2824 | FADE gross -1.14 net -2.16bp/day (t -3.46), wins 48.8% | TREND net +0.11 | cost 1.02
+   from open +0.004 p 0.821 | from yesterday +0.011 p 0.486 | VWAP gap holding move-since-open constant +0.030 p 0.053 | to 3:30 +0.025 p 0.122
+before May 2022: corr +0.0264 p 0.1375 | without biggest 1% +0.0212 p 0.2341 | FADE gross -1.43 net -2.50bp/day (t -3.54), wins 48.8% | TREND net +0.35 | cost 1.07
+   from open +0.003 p 0.851 | from yesterday +0.002 p 0.914 | VWAP gap holding move-since-open constant +0.038 p 0.024 | to 3:30 +0.015 p 0.396
+since May 2022: corr -0.0059 p 0.8891 | without biggest 1% -0.0030 p 0.9438 | FADE gross +0.53 net -0.19bp/day (t -0.17), wins 48.4% | TREND net -1.25 | cost 0.72
+   from open +0.006 p 0.878 | from yesterday +0.063 p 0.125 | VWAP gap holding move-since-open constant -0.013 p 0.757 | to 3:30 +0.082 p 0.046
+lock intact: True
+[finished]

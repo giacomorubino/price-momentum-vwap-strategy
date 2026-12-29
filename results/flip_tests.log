@@ -1,0 +1,8 @@
+days 4490 2007-01-03 2024-12-31
+F rebuilt unflipped path matches real: worst day gap 0.0000 bp, share identical 1.0000
+B rebuilt unflipped path matches real: worst day gap 0.0000 bp, share identical 1.0000
+leakage test passed: changing later prices never changes earlier positions
+coin-flip markets, mean bp/day: F -0.136 (sd 0.591), B 0.065 (sd 0.314), should be near 0
+paper check, QQQ 2018-01-02 to 2023-09-28: total return 675% (published 671%), 23370 trades, 16.3 a day
+ALL CHECKS PASSED
+[finished]

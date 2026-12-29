@@ -1,0 +1,6 @@
+# Deviation, plan 002, 29 Dec 2026 (found after the run)
+PLAN_002.md says rule 4 and the secondary p-values use the coin-flip test. That code edit failed to save before locking, so gap.py used the time-shift p instead (0.262 in A, 0.875 in B). The magnitude of the error was checked with verify_gap.py: coin-flip gives 0.28 in A. No verdict changes; rules 1, 2 and 5 fail regardless. gap.py is left as it was run.
+# Data repair, plan 007, 29 Dec 2026 (before any result, before the data lock)
+- Polygon's current plan reaches back only two years, so 2025-2026 was downloaded first (src/nbpart.py: same audited fetcher and settings, slower). 2024 is still missing.
+- US exchanges began overnight trading (9pm to 4am New York) on 6 Dec 2026. The vendor's daily bars from then on carry the date of the evening before. src/nbrepair.py moves those labels to the trading day they belong to; no price, threshold or rule is changed, and the original file is kept.
+- The fetcher needs pandas 3 (it misreads its own table under pandas 2), so downloads run with the system Python; checks and the test run as rehearsed.- Later the same day: 2024 downloaded with the locked 'nb.py fetch' after the plan was upgraded; the data check passed with no rule changed; data lock d7a62a75fae3.

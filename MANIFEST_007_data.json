@@ -1,0 +1,9 @@
+{
+ "locked": "2026-12-29T17:05:40",
+ "sha256": {
+  "QQQ_1min_2024.parquet": "7de7bb09f9924bf9ca5d23d3e10dca56ed1b1681e7787b5dd86d7a63eef88c3a",
+  "QQQ_1min_2025.parquet": "643459ff483441129595f4d9988a7095d8e98e9aa55f11affb284a26d08fb8a2",
+  "QQQ_1min_2026.parquet": "bdb9e1a88761ce645315d533ecef810c35a4dc2df6ba50bf78364c2a42f4bc75",
+  "QQQ_daily_2024_2026.parquet": "63e19e241f5c5a6b358cb62262478c2c6022c5f5db795d429f2b3fd03846d5f7"
+ }
+}
