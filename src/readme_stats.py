@@ -1,0 +1,40 @@
+"""Numbers for the README: noise band only, backtest (QQQ, Jan 2018 - Sep 2023) and out-of-sample (Oct 2023 - Dec 2026).
+Recomputes nothing about the rule: same positions as nb.py. Both periods use the cost model of plan 007 (3 cents a share per round trip plus the US sale fee).
+python readme_stats.py stats | coin | ftmo"""
+import sys, json, numpy as np, pandas as pd, nb, qday as q, sixrule as s
+CUT = {"backtest": False, "oos": True}
+def series(final):
+    b, D, d = nb.load("QQQ", final); P, m, _ = b.sides(); g = (P * m).sum(1); t = q.trades(P); x = g - t * (nb.CENTS / b.price[b.keep] * 1e4 + nb.FEE); return b, d, P, b.u[b.keep], g, t, x
+def stats(u, d, P, g, t, x):
+    r = x / 1e4; eq = np.cumprod(1 + r); pk = np.maximum.accumulate(np.r_[1, eq])[1:]; dd = 1 - eq / pk; n = len(r); yrs = n / 252; sr = r.mean() / r.std(ddof=1) * 252**.5; se = ((1 + .5 * (sr / 252**.5)**2) / n)**.5 * 252**.5; act = t > 0; z = x[act]; run = best = 0
+    for v in dd: run = run + 1 if v > 0 else 0; best = max(best, run)
+    c = d.close.sort_index(); bh = c.pct_change().reindex(u).to_numpy(); ok = np.isfinite(bh); oc = (d.close / d.open - 1).reindex(u).to_numpy(); B = bh[ok]; be = np.cumprod(1 + B); up, dn = z[z > 0].sum(), -z[z < 0].sum()
+    return {"from": str(u[0].date()), "to": str(u[-1].date()), "days": n, "total_return": eq[-1] - 1, "cagr": eq[-1]**(1 / yrs) - 1, "vol": r.std(ddof=1) * 252**.5, "sharpe": sr, "sharpe_ci": [sr - 1.96 * se, sr + 1.96 * se], "sortino": r.mean() / np.mean(np.minimum(r, 0)**2)**.5 * 252**.5, "max_dd": dd.max(), "dd_days": best, "calmar": (eq[-1]**(1 / yrs) - 1) / dd.max(), "mean_net_bp": x.mean(), "mean_gross_bp": g.mean(), "cost_bp": (g - x).mean(), "t": q.t(x), "p_boot": s.boot(x), "win_rate": (z > 0).mean(), "profit_factor": up / dn, "avg_win": z[z > 0].mean(), "avg_loss": z[z < 0].mean(), "active": act.mean(), "in_market": (P != 0).mean(), "trips": t.mean(), "best": x.max(), "worst": x.min(), "skew": float(pd.Series(x).skew()), "corr_qqq_open_to_close": float(np.corrcoef(x, oc)[0, 1]), "corr_qqq_close_to_close": float(np.corrcoef(x[ok], B)[0, 1]), "net_at_half_bp_a_trip": (g - .5 * t).mean(), "sharpe_at_half_bp_a_trip": float(s.sharpe(g - .5 * t)), "qqq_hold_sharpe_price_only": B.mean() / B.std(ddof=1) * 252**.5, "qqq_hold_max_dd": float((1 - be / np.maximum.accumulate(be)).max()), "without_best_1pct_bp": np.sort(x)[:-max(1, n // 100)].mean()}
+mode = sys.argv[1]
+if mode == "stats":
+    out, rows = {}, []
+    for k, f in CUT.items(): b, d, P, u, g, t, x = series(f); out[k] = {a: (float(v) if np.isscalar(v) and not isinstance(v, str) else v) for a, v in stats(u, d, P, g, t, x).items()}; rows.append(pd.DataFrame({"date": u.strftime("%Y-%m-%d"), "period": k, "gross_bp": g, "round_trips": t, "net_bp": x}))
+    pd.concat(rows).to_csv(q.RES / "readme_days.csv", index=False, float_format="%.6g"); (q.RES / "readme_stats.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+elif mode == "coin":
+    out = {}
+    for k, f in CUT.items():
+        b, d, P, u, g, t, x = series(f); r = np.random.default_rng(nb.SEED); c = np.empty(10000)
+        for i in range(len(c)): Pf, mf, _ = b.sides(r.integers(0, 2, b.step.shape) * 2. - 1); c[i] = (Pf * mf).sum(1).mean()
+        out[k] = {"strategy_gross_bp": float(g.mean()), "coin_mean": float(c.mean()), "coin_sd": float(c.std()), "coin_p95": float(np.percentile(c, 95)), "coin_max": float(c.max()), "beaten": float((c < g.mean()).mean()), "p": float((1 + (c >= g.mean() - 1e-9).sum()) / (len(c) + 1))}; pd.Series(c).round(4).to_csv(q.RES / f"readme_coin_{k}.csv", index=False, header=["gross_bp"]); print(k, json.dumps(out[k]), flush=True)
+    (q.RES / "readme_coin.json").write_text(json.dumps(out, indent=1))
+elif mode == "ftmo":
+    import prop_sim as p
+    h = p.history()["noise band, final test"]; F = p.FIRMS["FTMO 2-Step 100K"]; Z = 250; out = {}; rng = np.random.default_rng(17)
+    for e in ("full", "half", "none"):
+        a = p.run(F, h, Z, e); L = p.run.last; a["p_lose_fee"] = float((L <= -F["fee"] + 1).mean()); a["avg_win"] = float(L[L > 0].mean()); a["in_turn"] = {k: [float((T > 0).mean()), float(np.median(T)), float(T.mean()), float((T <= -k * F["fee"] + 1).mean())] for k in (1, 2, 3, 4, 6) for T in [rng.choice(L, (20000, k)).sum(1)]}; a["copies4"] = [float((L > 0).mean()), float(np.median(4 * L)), float(4 * L.mean()), float((L <= -F["fee"] + 1).mean())]; out[e] = a; np.savetxt(q.RES / f"readme_ftmo_{e}.csv", L, fmt="%.0f")
+    g, w, t = h; X = (g - t * F["cost"]) * Z / 10; W = np.minimum(w - t * F["cost"], g - t * F["cost"]) * Z / 10; W = np.where(t > 0, W, 0); u = pd.read_csv(q.RES / "nb_final_days.csv").date; bal, ph, days, npay, clock, cash, att = 0., 1, 0, 0, 0, -F["fee"], 1; rows, ev = [], [[u[0], "start", 1]]
+    for i in range(len(X)):
+        dead = bal + W[i] <= -F["dd"] or W[i] <= -F["daily"]; note = ""
+        if dead: note = f"account {att} closed in phase {ph}" ; bal, ph, days, npay, clock, att = 0., 1, 0, 0, 0, att + 1; cash -= F["fee"]
+        else:
+            bal += X[i]; days += t[i] > 0; clock += 1
+            if ph < 3 and bal >= F["targets"][ph - 1] and days >= F["mind"]: note = f"account {att} passed phase {ph}"; ph += 1; bal, days, clock = 0., 0, 0
+            elif ph == 3 and clock >= 10 and bal > 100: pay = bal * F["split"] + (F["fee"] if npay == 0 else 0); cash += pay; note = f"payout {pay:.0f}"; npay += 1; bal, clock = 0., 0
+        rows.append([u[i], att, ph, round(bal), round(cash)])
+        if note: ev.append([u[i], note, round(cash)])
+    pd.DataFrame(rows, columns=["date", "account", "phase", "balance", "cash"]).to_csv(q.RES / "readme_ftmo_replay.csv", index=False); out["replay"] = {"cash": cash, "accounts": att, "events": ev}; (q.RES / "readme_ftmo.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))

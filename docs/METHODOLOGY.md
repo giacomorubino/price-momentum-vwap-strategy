@@ -1,0 +1,64 @@
+# Methodology and limits
+
+## How the testing was kept honest
+
+- Each plan was written, and hashed with SHA-256, before its result was seen. See `PLAN*.md` and `MANIFEST*.json`.
+- The out-of-sample data was opened once. The code refuses to run a second time.
+- Results were compared with markets where every minute's direction is a coin flip, and with the same trades placed on the wrong days (p 0.020 out of sample).
+- A second version, written separately from the plan alone, matched every out-of-sample day.
+- Mistakes and changes are logged in `AMENDMENTS.md` and in the results files. One matters most: an earlier project had already rejected the noise band on SPY because it faded in 2025-26, and that was missed when plan 006 was written.
+
+## How the noise band was chosen
+
+The noise band was one of six versions compared on the backtest years, with the list fixed in advance. It had the best Sharpe ratio and was the only one taken out of sample. No best-of-six in 1,000 coin-flip markets matched it (p 0.001), but the backtest still flatters it, because the winner was picked on those years.
+
+| Version | Net bp a day | Sharpe | Round trips a day |
+|---|---|---|---|
+| Flip on every VWAP cross | -2.2 | -0.29 | 16.3 |
+| Buffer: ignore small crosses | +5.0 | 0.71 | 3.2 |
+| Buffer + stop at VWAP | +5.7 | 0.87 | 4.6 |
+| Buffer, volatile days only | +4.2 | 0.64 | 2.0 |
+| VWAP rule checked every half hour | +7.4 | 1.08 | 3.0 |
+| **Noise band** | **+6.2** | **1.73** | **0.9** |
+
+This comparison charged 0.5bp a round trip. The README uses the stricter out-of-sample cost model for both periods, which lowers the noise band's backtest to +5.4bp a day and a Sharpe of 1.50.
+
+On SPY 2007-2017 the noise band made +2.9bp a day, or +1.3bp without 2008. Its authors had used those years.
+
+## Full research log
+
+| Plan | Question | Outcome |
+|---|---|---|
+| 001 | Can we predict whether SPY's last hour will be choppy? | No |
+| 002 | Does the 3pm gap to VWAP predict the last hour? | No |
+| 003 | Flip on every cross, 3 to 4pm, SPY | Worked in training, mostly faded after May 2022 |
+| 004 | Last five minutes only, SPY, unseen 2025 to Aug 2026 | Failed: -0.6bp a day |
+| 005 | All-day flips on unseen QQQ | Locked, never run; replaced by 006 |
+| 006 | Six versions: choose on QQQ, confirm on SPY | Noise band chosen and confirmed |
+| 007 | Noise band on unseen QQQ | Inconclusive: p 0.030 against 0.025 set in advance |
+
+A side study of 877 SPY crosses (`RESULT_speed.md`) found no sign that waiting up to 20 seconds after a signal costs anything.
+
+## How the README statistics are computed
+
+- Daily returns after costs, no leverage, no interest on idle cash. Days with no trade count as zero. Half days are left out.
+- Costs: 3 cents a share per round trip plus the US sale fee, about 1.2bp a day in the backtest and 0.6bp out of sample.
+- Ratios use 252 days a year and no risk-free rate. The Sharpe range is an approximate 95% interval.
+- Drawdown and total return compound daily.
+- p-value: one-sided, 10,000 resamples in 10-day blocks, testing whether average daily profit after costs is above zero.
+- Coin-flip p-value: share of 10,000 coin-flip markets in which the same rule earned at least as much before costs.
+- `src/readme_stats.py` computes the numbers and `src/readme_plots.py` draws the charts.
+
+## Limits
+
+- The out-of-sample data is spent. No variation of the noise band should be tested on it.
+- The best 8 out-of-sample days made all of the profit. One day, 9 April 2025, made about a third.
+- The same rule on SPY to mid-August 2026 made about nothing (+0.15bp a day).
+- Holding QQQ had about the same out-of-sample Sharpe (0.91, before dividends), with a deeper worst fall (24%).
+- At 3bp a day, proving the edge on new days would take about nine years.
+- Fills are assumed, not real. No order has ever been sent.
+- This is research, not investment advice.
+
+## Prop firm simulation
+
+Method, rules, other firms and what is left out: [PROP_FIRMS.md](PROP_FIRMS.md).

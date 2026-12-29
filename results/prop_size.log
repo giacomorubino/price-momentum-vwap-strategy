@@ -1,0 +1,23 @@
+size | with 9 Apr 2025: half, full, none | without that day: half | EV (pass%, paid%, months)
+$100k | +353 (16%, 15%, 13) | +1955 (33%, 32%, 13) | -302 (7%, 7%, 12) | -189 (9%, 9%, 13)
+$150k | +1922 (31%, 28%, 11) | +5130 (52%, 50%, 11) | +294 (16%, 13%, 10) | +1145 (26%, 24%, 11)
+$175k | +2472 (34%, 31%, 9) | +6392 (56%, 54%, 10) | +508 (18%, 15%, 8) | +1840 (32%, 30%, 10)
+$200k | +851 (23%, 20%, 8) | +3341 (42%, 39%, 8) | -196 (10%, 8%, 7) | +2403 (36%, 33%, 9)
+$250k | +1244 (27%, 22%, 6) | +4169 (46%, 41%, 6) | +1 (13%, 10%, 5) | +2835 (39%, 34%, 7)
+$300k | +1403 (28%, 22%, 4) | +4268 (45%, 39%, 5) | +126 (15%, 11%, 4) | +2831 (38%, 32%, 5)
+$350k | +439 (19%, 14%, 2) | +2519 (34%, 27%, 3) | -138 (12%, 8%, 2) | +989 (24%, 18%, 3)
+$400k | +208 (16%, 11%, 2) | +1061 (24%, 18%, 2) | -228 (11%, 6%, 2) | +524 (19%, 14%, 2)
+four attempts, same money: one after another vs four identical copies. chance ahead, median, chance of losing all fees
+  $200k half in turn  ahead 50% median +11 mean +3324 lose all 41%
+  $200k half copies   ahead 20% median -2540 mean +3404 lose all 80%
+  $200k full in turn  ahead 82% median +11275 mean +13430 lose all 14%
+  $200k full copies   ahead 39% median -2540 mean +13365 lose all 61%
+  $200k none in turn  ahead 21% median -2540 mean -779 lose all 72%
+  $200k none copies   ahead 8% median -2540 mean -785 lose all 92%
+  $300k half in turn  ahead 56% median +1761 mean +5817 lose all 35%
+  $300k half copies   ahead 22% median -2540 mean +5612 lose all 78%
+  $300k full in turn  ahead 82% median +13220 mean +17021 lose all 13%
+  $300k full copies   ahead 39% median -2540 mean +17074 lose all 61%
+  $300k none in turn  ahead 30% median -2540 mean +528 lose all 63%
+  $300k none copies   ahead 11% median -2540 mean +504 lose all 89%
+[finished]
