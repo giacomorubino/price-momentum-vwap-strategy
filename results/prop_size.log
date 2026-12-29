@@ -1,23 +1,89 @@
-size | with 9 Apr 2025: half, full, none | without that day: half | EV (pass%, paid%, months)
-$100k | +353 (16%, 15%, 13) | +1955 (33%, 32%, 13) | -302 (7%, 7%, 12) | -189 (9%, 9%, 13)
-$150k | +1922 (31%, 28%, 11) | +5130 (52%, 50%, 11) | +294 (16%, 13%, 10) | +1145 (26%, 24%, 11)
-$175k | +2472 (34%, 31%, 9) | +6392 (56%, 54%, 10) | +508 (18%, 15%, 8) | +1840 (32%, 30%, 10)
-$200k | +851 (23%, 20%, 8) | +3341 (42%, 39%, 8) | -196 (10%, 8%, 7) | +2403 (36%, 33%, 9)
-$250k | +1244 (27%, 22%, 6) | +4169 (46%, 41%, 6) | +1 (13%, 10%, 5) | +2835 (39%, 34%, 7)
-$300k | +1403 (28%, 22%, 4) | +4268 (45%, 39%, 5) | +126 (15%, 11%, 4) | +2831 (38%, 32%, 5)
-$350k | +439 (19%, 14%, 2) | +2519 (34%, 27%, 3) | -138 (12%, 8%, 2) | +989 (24%, 18%, 3)
-$400k | +208 (16%, 11%, 2) | +1061 (24%, 18%, 2) | -228 (11%, 6%, 2) | +524 (19%, 14%, 2)
-four attempts, same money: one after another vs four identical copies. chance ahead, median, chance of losing all fees
-  $200k half in turn  ahead 50% median +11 mean +3324 lose all 41%
-  $200k half copies   ahead 20% median -2540 mean +3404 lose all 80%
-  $200k full in turn  ahead 82% median +11275 mean +13430 lose all 14%
-  $200k full copies   ahead 39% median -2540 mean +13365 lose all 61%
-  $200k none in turn  ahead 21% median -2540 mean -779 lose all 72%
-  $200k none copies   ahead 8% median -2540 mean -785 lose all 92%
-  $300k half in turn  ahead 56% median +1761 mean +5817 lose all 35%
-  $300k half copies   ahead 22% median -2540 mean +5612 lose all 78%
-  $300k full in turn  ahead 82% median +13220 mean +17021 lose all 13%
-  $300k full copies   ahead 39% median -2540 mean +17074 lose all 61%
-  $300k none in turn  ahead 30% median -2540 mean +528 lose all 63%
-  $300k none copies   ahead 11% median -2540 mean +504 lose all 89%
+later days 804 that break the 5% daily limit, by $k per trade {100: 0, 125: 0, 150: 0, 175: 0, 200: 1, 225: 1, 250: 1, 300: 1, 350: 4, 400: 10} worst points bp [-251. -161. -146. -146.]
+earlier days 1416 that break the 5% daily limit, by $k per trade {100: 0, 125: 1, 150: 4, 175: 4, 200: 7, 225: 11, 250: 14, 300: 20, 350: 33, 400: 43} worst points bp [-452. -398. -363. -349.]
+later days, edge full
+  $100k                  ahead  68% median   +5518 mean   +8680 paid  68% lose every fee   1% ahead after 1 year  16%
+  $125k                  ahead  74% median   +9460 mean  +12764 paid  76% lose every fee   2% ahead after 1 year  26%
+  $150k                  ahead  79% median  +12981 mean  +16662 paid  81% lose every fee   4% ahead after 1 year  34%
+  $175k                  ahead  81% median  +15937 mean  +20319 paid  84% lose every fee   7% ahead after 1 year  41%
+  $200k                  ahead  73% median  +11026 mean  +19518 paid  77% lose every fee  18% ahead after 1 year  40%
+  $225k                  ahead  73% median   +9798 mean  +15597 paid  78% lose every fee  20% ahead after 1 year  40%
+  $250k                  ahead  74% median  +11232 mean  +17780 paid  79% lose every fee  21% ahead after 1 year  45%
+  $300k                  ahead  72% median  +11431 mean  +20354 paid  77% lose every fee  23% ahead after 1 year  52%
+  $350k                  ahead  58% median   +3275 mean  +14568 paid  63% lose every fee  37% ahead after 1 year  49%
+  $400k                  ahead  43% median   -2540 mean   +5706 paid  49% lose every fee  51% ahead after 1 year  41%
+  $100k x4               ahead  81% median  +15937 mean  +20319 paid  84% lose every fee   7% ahead after 1 year  41%
+  $200k x2, same money   ahead  78% median  +30259 mean  +39891 paid  79% lose every fee  19% ahead after 1 year  41%
+  $200k x4, double       ahead  81% median  +31874 mean  +40638 paid  84% lose every fee   7% ahead after 1 year  41%
+later days, edge half
+  $100k                  ahead  46% median    -635 mean   +4017 paid  47% lose every fee   3% ahead after 1 year   9%
+  $125k                  ahead  53% median    +997 mean   +6350 paid  56% lose every fee   7% ahead after 1 year  15%
+  $150k                  ahead  59% median   +2664 mean   +8589 paid  63% lose every fee  13% ahead after 1 year  21%
+  $175k                  ahead  63% median   +4300 mean  +10645 paid  68% lose every fee  18% ahead after 1 year  26%
+  $200k                  ahead  49% median    -279 mean   +7817 paid  55% lose every fee  38% ahead after 1 year  22%
+  $225k                  ahead  51% median    +487 mean   +6830 paid  58% lose every fee  39% ahead after 1 year  24%
+  $250k                  ahead  53% median    +997 mean   +7892 paid  59% lose every fee  40% ahead after 1 year  28%
+  $300k                  ahead  53% median    +999 mean   +9033 paid  59% lose every fee  41% ahead after 1 year  35%
+  $350k                  ahead  37% median   -2540 mean   +5018 paid  43% lose every fee  57% ahead after 1 year  31%
+  $400k                  ahead  28% median   -2540 mean   +1541 paid  34% lose every fee  66% ahead after 1 year  27%
+  plain loop, largest gap 0.0
+  $100k x4               ahead  63% median   +4300 mean  +10645 paid  68% lose every fee  18% ahead after 1 year  26%
+  $200k x2, same money   ahead  58% median   +5602 mean  +20687 paid  60% lose every fee  39% ahead after 1 year  26%
+  $200k x4, double       ahead  63% median   +8600 mean  +21289 paid  68% lose every fee  18% ahead after 1 year  26%
+later days, edge none
+  $100k                  ahead  18% median   -1270 mean     -26 paid  21% lose every fee   2% ahead after 1 year   3%
+  $125k                  ahead  26% median   -1270 mean    +598 paid  31% lose every fee  10% ahead after 1 year   6%
+  $150k                  ahead  32% median   -1270 mean   +1232 paid  39% lose every fee  22% ahead after 1 year   9%
+  $175k                  ahead  37% median   -1270 mean   +1929 paid  46% lose every fee  33% ahead after 1 year  13%
+  $200k                  ahead  20% median   -2540 mean    -818 paid  26% lose every fee  65% ahead after 1 year   7%
+  $225k                  ahead  23% median   -2540 mean    -425 paid  30% lose every fee  67% ahead after 1 year   9%
+  $250k                  ahead  26% median   -2540 mean     -60 paid  33% lose every fee  66% ahead after 1 year  12%
+  $300k                  ahead  27% median   -2540 mean    +262 paid  34% lose every fee  66% ahead after 1 year  17%
+  $350k                  ahead  17% median   -2540 mean    -952 paid  22% lose every fee  78% ahead after 1 year  14%
+  $400k                  ahead  14% median   -2540 mean   -1230 paid  18% lose every fee  82% ahead after 1 year  13%
+  $100k x4               ahead  37% median   -1270 mean   +1929 paid  46% lose every fee  33% ahead after 1 year  13%
+  $200k x2, same money   ahead  30% median   -2540 mean   +3541 paid  33% lose every fee  66% ahead after 1 year  13%
+  $200k x4, double       ahead  37% median   -2540 mean   +3858 paid  46% lose every fee  33% ahead after 1 year  13%
+earlier days, edge full
+  $100k                  ahead  70% median   +6567 mean   +9077 paid  72% lose every fee   1% ahead after 1 year  18%
+  $125k                  ahead  65% median   +4916 mean   +8670 paid  69% lose every fee  11% ahead after 1 year  23%
+  $150k                  ahead  64% median   +4183 mean   +8359 paid  70% lose every fee  23% ahead after 1 year  27%
+  $175k                  ahead  69% median   +6684 mean  +11297 paid  74% lose every fee  23% ahead after 1 year  35%
+  $200k                  ahead  57% median   +2249 mean   +8592 paid  63% lose every fee  36% ahead after 1 year  35%
+  $225k                  ahead  51% median    +266 mean   +6520 paid  57% lose every fee  43% ahead after 1 year  37%
+  $250k                  ahead  46% median   -1129 mean   +4938 paid  53% lose every fee  47% ahead after 1 year  37%
+  $300k                  ahead  37% median   -2540 mean   +3122 paid  43% lose every fee  57% ahead after 1 year  34%
+  $350k                  ahead  26% median   -2540 mean    +974 paid  31% lose every fee  69% ahead after 1 year  25%
+  $400k                  ahead  21% median   -2540 mean     +63 paid  25% lose every fee  75% ahead after 1 year  21%
+  $100k x4               ahead  69% median   +6684 mean  +11297 paid  74% lose every fee  23% ahead after 1 year  35%
+  $200k x2, same money   ahead  54% median   +2569 mean  +16634 paid  56% lose every fee  44% ahead after 1 year  34%
+  $200k x4, double       ahead  69% median  +13368 mean  +22594 paid  74% lose every fee  23% ahead after 1 year  35%
+earlier days, edge half
+  $100k                  ahead  49% median    -635 mean   +4176 paid  50% lose every fee   3% ahead after 1 year   9%
+  $125k                  ahead  44% median    -635 mean   +3406 paid  49% lose every fee  22% ahead after 1 year  12%
+  $150k                  ahead  44% median   -1270 mean   +3398 paid  51% lose every fee  40% ahead after 1 year  16%
+  $175k                  ahead  49% median    -107 mean   +5144 paid  56% lose every fee  40% ahead after 1 year  22%
+  $200k                  ahead  39% median   -2540 mean   +3222 paid  45% lose every fee  54% ahead after 1 year  22%
+  $225k                  ahead  35% median   -2540 mean   +2305 paid  42% lose every fee  58% ahead after 1 year  24%
+  $250k                  ahead  32% median   -2540 mean   +1656 paid  38% lose every fee  62% ahead after 1 year  25%
+  $300k                  ahead  25% median   -2540 mean    +642 paid  30% lose every fee  70% ahead after 1 year  23%
+  $350k                  ahead  16% median   -2540 mean    -633 paid  21% lose every fee  79% ahead after 1 year  16%
+  $400k                  ahead  14% median   -2540 mean    -969 paid  18% lose every fee  82% ahead after 1 year  14%
+  plain loop, largest gap 0.0
+  $100k x4               ahead  49% median    -107 mean   +5144 paid  56% lose every fee  40% ahead after 1 year  22%
+  $200k x2, same money   ahead  37% median   -2540 mean   +7637 paid  39% lose every fee  61% ahead after 1 year  21%
+  $200k x4, double       ahead  49% median    -213 mean  +10288 paid  56% lose every fee  40% ahead after 1 year  22%
+earlier days, edge none
+  $100k                  ahead  19% median   -1270 mean     -96 paid  21% lose every fee   2% ahead after 1 year   2%
+  $125k                  ahead  17% median   -1905 mean    -813 paid  22% lose every fee  36% ahead after 1 year   4%
+  $150k                  ahead  19% median   -2540 mean    -865 paid  26% lose every fee  61% ahead after 1 year   6%
+  $175k                  ahead  25% median   -2540 mean    -217 paid  34% lose every fee  62% ahead after 1 year  10%
+  $200k                  ahead  19% median   -2540 mean    -915 paid  25% lose every fee  74% ahead after 1 year  10%
+  $225k                  ahead  17% median   -2540 mean   -1044 paid  24% lose every fee  76% ahead after 1 year  12%
+  $250k                  ahead  17% median   -2540 mean   -1075 paid  22% lose every fee  78% ahead after 1 year  13%
+  $300k                  ahead  13% median   -2540 mean   -1306 paid  18% lose every fee  82% ahead after 1 year  12%
+  $350k                  ahead   9% median   -2540 mean   -1734 paid  12% lose every fee  88% ahead after 1 year   9%
+  $400k                  ahead   9% median   -2540 mean   -1742 paid  12% lose every fee  88% ahead after 1 year   9%
+  $100k x4               ahead  25% median   -2540 mean    -217 paid  34% lose every fee  62% ahead after 1 year  10%
+  $200k x2, same money   ahead  17% median   -2540 mean     -98 paid  19% lose every fee  81% ahead after 1 year   9%
+  $200k x4, double       ahead  25% median   -5080 mean    -434 paid  34% lose every fee  62% ahead after 1 year  10%
 [finished]
