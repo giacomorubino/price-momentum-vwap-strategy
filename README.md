@@ -92,3 +92,7 @@ Needs Python 3.12, numpy, pandas, scipy and pyarrow. Price data is not included,
 - Gao, Han, Li and Zhou, "Market Intraday Momentum", Journal of Financial Economics, 2018
 - Baltussen, Da, Lammers and Martens, "Hedging Demand and Market Intraday Momentum", Journal of Financial Economics, 2021
 - de Lataillade, Deremble, Potters and Bouchaud, "Optimal Trading with Linear Costs", 2012
+
+## Prop firm challenges
+
+An exploratory simulation of these strategies in prop firm challenges is in [docs/PROP_FIRMS.md](docs/PROP_FIRMS.md).

@@ -1,0 +1,44 @@
+history, bp a day:
+  1 current rule             days 1416 gross +5.97 sd 118 worst point avg -86 trips 16.32 active 1.00
+  2 buffer                   days 1416 gross +6.62 sd 111 worst point avg -78 trips 3.17 active 1.00
+  3 buffer + stop            days 1416 gross +7.98 sd 103 worst point avg -69 trips 4.56 active 1.00
+  4 buffer + volatile days   days 1416 gross +5.14 sd 102 worst point avg -59 trips 1.98 active 0.60
+  5 half-hour checks         days 1416 gross +8.89 sd 107 worst point avg -75 trips 3.02 active 1.00
+  6 noise band               days 1416 gross +6.61 sd 57 worst point avg -24 trips 0.87 active 0.59
+  noise band, final test     days 804 gross +3.67 sd 53 worst point avg -21 trips 0.83 active 0.57
+Topstep 50K             1 current rule             size $100k | full: pass 16% paid 4% EV -2 cost 74 | half: pass 17% paid 5% EV +12 cost 76 | none: pass 18% paid 5% EV +21 cost 77 | costs: pass 11% paid 2% EV -33 cost 66
+Topstep 50K             2 buffer                   size $100k | full: pass 24% paid 9% EV +147 cost 88 | half: pass 21% paid 7% EV +84 cost 83 | none: pass 18% paid 5% EV +31 cost 78 | costs: pass 16% paid 4% EV +7 cost 75
+Topstep 50K             3 buffer + stop            size $100k | full: pass 26% paid 10% EV +174 cost 91 | half: pass 22% paid 7% EV +83 cost 84 | none: pass 18% paid 5% EV +23 cost 78 | costs: pass 15% paid 4% EV -7 cost 73
+Topstep 50K             4 buffer + volatile days   size $100k | full: pass 24% paid 7% EV +153 cost 96 | half: pass 20% paid 5% EV +68 cost 90 | none: pass 17% paid 4% EV +2 cost 84 | costs: pass 16% paid 3% EV -8 cost 82
+Topstep 50K             5 half-hour checks         size $100k | full: pass 32% paid 13% EV +334 cost 99 | half: pass 26% paid 9% EV +128 cost 90 | none: pass 20% paid 6% EV +33 cost 81 | costs: pass 19% paid 5% EV +10 cost 78
+Topstep 50K             6 noise band               size $100k | full: pass 41% paid 22% EV +625 cost 148 | half: pass 23% paid 9% EV +54 cost 112 | none: pass 12% paid 3% EV -44 cost 89 | costs: pass 11% paid 3% EV -50 cost 86
+Topstep 50K             noise band, final test     size $250k | full: pass 19% paid 4% EV +126 cost 85 | half: pass 14% paid 3% EV +16 cost 77 | none: pass 10% paid 1% EV -30 cost 70 | costs: pass 9% paid 1% EV -39 cost 68
+Tradeify Select 50K     1 current rule             size $50k | full: pass 14% paid 6% EV -127 cost 174 | half: pass 16% paid 7% EV -117 cost 174 | none: pass 17% paid 8% EV -108 cost 174 | costs: pass 8% paid 3% EV -155 cost 174
+Tradeify Select 50K     2 buffer                   size $50k | full: pass 31% paid 18% EV +17 cost 174 | half: pass 25% paid 14% EV -44 cost 174 | none: pass 20% paid 10% EV -88 cost 174 | costs: pass 17% paid 8% EV -108 cost 174
+Tradeify Select 50K     3 buffer + stop            size $50k | full: pass 31% paid 19% EV +18 cost 174 | half: pass 24% paid 13% EV -56 cost 174 | none: pass 18% paid 9% EV -103 cost 174 | costs: pass 14% paid 6% EV -128 cost 174
+Tradeify Select 50K     4 buffer + volatile days   size $50k | full: pass 31% paid 18% EV +34 cost 174 | half: pass 25% paid 13% EV -37 cost 174 | none: pass 20% paid 9% EV -84 cost 174 | costs: pass 17% paid 8% EV -103 cost 174
+Tradeify Select 50K     5 half-hour checks         size $50k | full: pass 39% paid 25% EV +107 cost 174 | half: pass 29% paid 17% EV -16 cost 174 | none: pass 21% paid 11% EV -88 cost 174 | costs: pass 18% paid 9% EV -111 cost 174
+Tradeify Select 50K     6 noise band               size $50k | full: pass 67% paid 57% EV +607 cost 174 | half: pass 37% paid 26% EV +24 cost 174 | none: pass 13% paid 7% EV -137 cost 174 | costs: pass 11% paid 5% EV -146 cost 174
+Tradeify Select 50K     noise band, final test     size $50k | full: pass 41% paid 33% EV +155 cost 174 | half: pass 22% paid 15% EV -63 cost 174 | none: pass 10% paid 5% EV -139 cost 174 | costs: pass 8% paid 4% EV -148 cost 174
+FTMO 2-Step 100K        1 current rule             size $100k | full: pass 5% paid 3% EV -494 cost 635 | half: pass 10% paid 7% EV -241 cost 635 | none: pass 18% paid 14% EV +359 cost 635 | costs: pass 1% paid 1% EV -612 cost 635
+FTMO 2-Step 100K        2 buffer                   size $100k | full: pass 38% paid 34% EV +2870 cost 635 | half: pass 30% paid 26% EV +1667 cost 635 | none: pass 22% paid 18% EV +770 cost 635 | costs: pass 14% paid 11% EV +58 cost 635
+FTMO 2-Step 100K        3 buffer + stop            size $100k | full: pass 42% paid 38% EV +3371 cost 635 | half: pass 30% paid 26% EV +1679 cost 635 | none: pass 20% paid 17% EV +571 cost 635 | costs: pass 9% paid 7% EV -277 cost 635
+FTMO 2-Step 100K        4 buffer + volatile days   size $100k | full: pass 36% paid 32% EV +2467 cost 635 | half: pass 28% paid 25% EV +1421 cost 635 | none: pass 21% paid 18% EV +615 cost 635 | costs: pass 15% paid 13% EV +141 cost 635
+FTMO 2-Step 100K        5 half-hour checks         size $100k | full: pass 51% paid 46% EV +5384 cost 635 | half: pass 37% paid 33% EV +2674 cost 635 | none: pass 23% paid 20% EV +845 cost 635 | costs: pass 14% paid 12% EV +65 cost 635
+FTMO 2-Step 100K        6 noise band               size $100k | full: pass 79% paid 79% EV +9235 cost 635 | half: pass 37% paid 36% EV +2257 cost 635 | none: pass 7% paid 6% EV -339 cost 635 | costs: pass 4% paid 4% EV -485 cost 635
+FTMO 2-Step 100K        noise band, final test     size $300k | full: pass 45% paid 39% EV +4268 cost 635 | half: pass 28% paid 22% EV +1403 cost 635 | none: pass 15% paid 11% EV +126 cost 635 | costs: pass 11% paid 7% EV -195 cost 635
+FTMO 1-Step 100K        1 current rule             size $100k | full: pass 6% paid 1% EV -503 cost 585 | half: pass 9% paid 3% EV -427 cost 585 | none: pass 14% paid 5% EV -265 cost 585 | costs: pass 3% paid 1% EV -558 cost 585
+FTMO 1-Step 100K        2 buffer                   size $100k | full: pass 27% paid 14% EV +633 cost 585 | half: pass 22% paid 10% EV +210 cost 585 | none: pass 18% paid 7% EV -60 cost 585 | costs: pass 13% paid 4% EV -328 cost 585
+FTMO 1-Step 100K        3 buffer + stop            size $100k | full: pass 32% paid 17% EV +1012 cost 585 | half: pass 26% paid 12% EV +449 cost 585 | none: pass 20% paid 8% EV +41 cost 585 | costs: pass 12% paid 4% EV -339 cost 585
+FTMO 1-Step 100K        4 buffer + volatile days   size $100k | full: pass 25% paid 12% EV +452 cost 585 | half: pass 21% paid 9% EV +87 cost 585 | none: pass 15% paid 6% EV -217 cost 585 | costs: pass 12% paid 4% EV -356 cost 585
+FTMO 1-Step 100K        5 half-hour checks         size $100k | full: pass 29% paid 17% EV +858 cost 585 | half: pass 22% paid 11% EV +233 cost 585 | none: pass 14% paid 6% EV -228 cost 585 | costs: pass 10% paid 3% EV -391 cost 585
+FTMO 1-Step 100K        6 noise band               size $100k | full: pass 56% paid 46% EV +4040 cost 585 | half: pass 28% paid 18% EV +664 cost 585 | none: pass 8% paid 3% EV -438 cost 585 | costs: pass 6% paid 2% EV -504 cost 585
+FTMO 1-Step 100K        noise band, final test     size $200k | full: pass 44% paid 25% EV +2341 cost 585 | half: pass 28% paid 11% EV +519 cost 585 | none: pass 13% paid 3% EV -342 cost 585 | costs: pass 10% paid 2% EV -441 cost 585
+FundedNext 2-Step 100K  1 current rule             size $100k | full: pass 7% paid 4% EV -378 cost 550 | half: pass 13% paid 9% EV -88 cost 550 | none: pass 22% paid 17% EV +554 cost 550 | costs: pass 2% paid 1% EV -520 cost 550
+FundedNext 2-Step 100K  2 buffer                   size $100k | full: pass 43% paid 37% EV +3062 cost 550 | half: pass 35% paid 29% EV +1899 cost 550 | none: pass 26% paid 21% EV +988 cost 550 | costs: pass 18% paid 13% EV +226 cost 550
+FundedNext 2-Step 100K  3 buffer + stop            size $100k | full: pass 46% paid 41% EV +3538 cost 550 | half: pass 35% paid 30% EV +1912 cost 550 | none: pass 25% paid 20% EV +808 cost 550 | costs: pass 12% paid 8% EV -128 cost 550
+FundedNext 2-Step 100K  4 buffer + volatile days   size $100k | full: pass 41% paid 36% EV +2728 cost 550 | half: pass 33% paid 28% EV +1667 cost 550 | none: pass 26% paid 21% EV +853 cost 550 | costs: pass 19% paid 15% EV +324 cost 550
+FundedNext 2-Step 100K  5 half-hour checks         size $100k | full: pass 55% paid 49% EV +5472 cost 550 | half: pass 42% paid 36% EV +2905 cost 550 | none: pass 28% paid 23% EV +1083 cost 550 | costs: pass 18% paid 14% EV +258 cost 550
+FundedNext 2-Step 100K  6 noise band               size $100k | full: pass 86% paid 86% EV +9357 cost 550 | half: pass 47% paid 46% EV +2843 cost 550 | none: pass 11% paid 10% EV -104 cost 550 | costs: pass 7% paid 6% EV -308 cost 550
+FundedNext 2-Step 100K  noise band, final test     size $300k | full: pass 48% paid 41% EV +4305 cost 550 | half: pass 32% paid 24% EV +1592 cost 550 | none: pass 18% paid 12% EV +277 cost 550 | costs: pass 13% paid 9% EV -48 cost 550
+[finished]
