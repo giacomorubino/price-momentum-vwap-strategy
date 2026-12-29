@@ -53,13 +53,14 @@ def coin():
     save(f, "coin_flip.png")
 
 def ftmo():
-    J = json.loads((RES / "ftmo_mc.json").read_text()); h = 7.4; f, top = sheet(h, "FTMO \\$100k 2-Step, Monte Carlo of cash to the trader", "10,000 simulated runs, one account at a time for three years. Payouts minus fees. \\$250k per trade."); g = f.add_gridspec(2, 1, hspace=.05, left=.018, right=.915, top=top, bottom=.058); A = None
+    J = json.loads((RES / "ftmo_mc.json").read_text()); h = 7.4; f, top = sheet(h, "FTMO \\$100k 2-Step, Monte Carlo of cash to the trader", f"10,000 simulated runs, one account at a time for three years. Payouts minus fees. \\${J['per_trade']/1e3:.0f}k per trade."); g = f.add_gridspec(2, 1, hspace=.05, left=.018, right=.915, top=top, bottom=.058); A = None
     for k, (key, n, col) in enumerate((("full", "Edge as measured out of sample", BLUE), ("half", "Half the measured edge", ORANGE))):
         d = pd.read_csv(RES / f"ftmo_mc_{key}.csv"); a = f.add_subplot(g[k], sharex=A, sharey=A); A = A or a; x = d.day / 21; [a.plot(x, d[f"run{i}"], color=WHITE, lw=.5, alpha=.16, zorder=2.5) for i in range(1, 41)]
         a.fill_between(x, d.p5, d.p95, color=col, alpha=.16, lw=0, zorder=2); a.fill_between(x, d.p25, d.p75, color=col, alpha=.30, lw=0, zorder=2.2); a.axhline(0, color=DIM, lw=.9, zorder=3); a.plot(x, d["mean"], color=GREEN, zorder=5); a.plot(x, d.p50, color=WHITE, lw=2, zorder=6)
         right(a, lambda v: f"{'-' if v < 0 else ''}{abs(v)/1e3:.0f}K" if v else "0"); a.set_ylim(-14000, 68000); a.set_yticks(range(0, 60001, 20000)); a.set_xlim(0, 36.3); a.set_xticks(range(0, 37, 6), ["Start", *[f"{m} months" for m in range(6, 37, 6)]]); a.get_xticklabels()[0].set_ha("left"); a.get_xticklabels()[-1].set_ha("right")
         e = d.iloc[-1]; z = J[key]; near = abs(e["mean"] - e.p50) < 7500; tag(a, e["mean"], usd(e["mean"]), GREEN, FRAME, dy=5.5 if near else 0); tag(a, e.p50, usd(e.p50), WHITE, FRAME, dy=-5.5 if near else 0); a.annotate("95th percentile " + usd(e.p95), (x.iloc[-1], e.p95), xytext=(-7, 7), textcoords="offset points", ha="right", va="bottom", color=TXT, fontsize=9.5, zorder=7, bbox=dict(boxstyle="square,pad=.15", fc=PANEL, ec="none", alpha=.8)); a.annotate("5th percentile " + usd(e.p5), (x.iloc[-1], e.p5), xytext=(-7, -8), textcoords="offset points", ha="right", va="top", color=TXT, fontsize=9.5, zorder=7, bbox=dict(boxstyle="square,pad=.15", fc=PANEL, ec="none", alpha=.8))
         legend(a, [(n, "", WHITE), ("Median run", usd(e.p50), WHITE), ("Average run", usd(e["mean"]), GREEN), ("Ahead after 3 years", f"{100*z['ahead_after_1_2_3_years'][2]:.0f}%", col), ("Bands", "middle 50% and 90% of runs", col)])
+        [t.set_visible(False) for t, y in zip(a.get_yticklabels(), a.get_yticks()) if min(abs(y - e["mean"]), abs(y - e.p50)) < 6000]
         if not k: plt.setp(a.get_xticklabels(), visible=False); a.spines["bottom"].set_visible(False)
     save(f, "ftmo_monte_carlo.png")
 for n in sys.argv[1:] or ["equity", "coin", "ftmo"]: globals()[n]()

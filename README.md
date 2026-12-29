@@ -69,32 +69,32 @@ The strategy made money out of sample, but the evidence is inconclusive for trad
 
 ### Expected value per account
 
-20,000 simulated accounts built from the OOS days, holding $250k per trade, which is 2.5 times the account. The three columns show what happens if the true edge is smaller than the one measured.
+100,000 simulated accounts built from the OOS days, each followed for three years, holding $175k per trade, which is 1.75 times the account. The three columns show what happens if the true edge is smaller than the one measured.
 
 | Per $100k account | OOS edge | Half the edge | Break-even after costs |
 |---|---:|---:|---:|
-| Chance of passing | 46% | 27% | 13% |
-| Chance of at least one payout | 41% | 22% | 10% |
-| **Expected value after the fee** | **+$4,169** | **+$1,244** | **$0** |
-| Average profit when paid | +$11,093 | +$7,734 | +$5,608 |
-| Best 5% of accounts | above $22,330 | above $12,041 | above $4,143 |
-| Typical (median) account | -$635 | -$635 | -$635 |
+| Chance of passing | 73% | 46% | 23% |
+| Chance of at least one payout | 69% | 41% | 19% |
+| **Expected value after the fee** | **+$13,007** | **+$4,634** | **+$1,009** |
+| Average profit when paid | +$19,170 | +$12,089 | +$8,039 |
+| Best 5% of accounts | above $43,892 | above $26,030 | above $11,199 |
+| Typical (median) account | +$7,715 | -$635 | -$635 |
 | Most you can lose | -$635 | -$635 | -$635 |
 
-Most accounts lose the fee. The expected value comes from the minority that are paid several times that.
+At half the edge or less, most accounts lose the fee. The expected value then comes from the minority that are paid many times that.
 
 ### Why several accounts help
 
-One account is a long shot. Several, bought **one after another**, give the asymmetry more chances to show up.
+One account can easily fail. Several, bought **one after another** when the last one closes, give the asymmetry more chances to show up within the same three years.
 
 | Chance of being ahead overall | OOS edge | Half the edge | Break-even after costs |
 |---|---:|---:|---:|
-| 1 account | 41% | 22% | 10% |
-| 2 accounts | 63% | 37% | 17% |
-| 4 accounts | 84% | 55% | 27% |
-| 6 accounts | 92% | 66% | 32% |
+| 1 account | 69% | 41% | 19% |
+| Up to 2 accounts | 86% | 59% | 31% |
+| Up to 4 accounts | 89% | 66% | 37% |
+| Up to 6 accounts | 89% | 66% | 37% |
 
-Running copies at the same time does not do this. They take the same trades, so they pass or fail together: four copies at half the edge still have a 22% chance of being ahead, with four fees at risk.
+Running copies at the same time does something different. It multiplies the expected value, but copies take the same trades, so they pass or fail together. At half the edge, four copies are worth +$18,537 on average against +$7,706 for up to four in turn, but the chance of losing all four fees is 59% against 9%.
 
 ### Three years of accounts, simulated
 
@@ -104,14 +104,14 @@ Each of the 10,000 runs trades one account at a time and buys a new one whenever
 
 | After three years | OOS edge | Half the edge |
 |---|---:|---:|
-| Chance of being ahead | 77% | 55% |
-| Median run | +$12,190 | +$1,721 |
-| Average run | +$17,939 | +$7,567 |
-| 5th to 95th percentile | -$4,445 to +$60,970 | -$6,350 to +$40,803 |
-| Accounts bought, on average | 4.6 | 5.8 |
-| Runs never paid | 15% | 33% |
+| Chance of being ahead | 81% | 62% |
+| Median run | +$15,780 | +$4,109 |
+| Average run | +$20,196 | +$10,363 |
+| 5th to 95th percentile | -$2,540 to +$59,387 | -$3,810 to +$43,798 |
+| Accounts bought, on average | 2.2 | 2.9 |
+| Runs never paid | 15% | 31% |
 
-The median run spends most of its first year behind. After one year, 44% of runs are ahead at the measured edge and 28% at half of it.
+The median run is still behind after its first year. After one year, 42% of runs are ahead at the measured edge and 26% at half of it.
 
 The simulations assume a cost of 0.8 bp per round trip and that 95% of payouts owed arrive. They leave out news restrictions, payout refusals and rule changes. Rules, method and other firms are in [docs/PROP_FIRMS.md](docs/PROP_FIRMS.md).
 
