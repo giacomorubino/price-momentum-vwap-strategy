@@ -1,12 +1,8 @@
 # Price Momentum / VWAP Strategy
 
-An intraday momentum strategy on QQQ, the fund that tracks the Nasdaq-100. It waits for a move that is unusually large for the time of day, follows it, and is flat by the close.
-
 ## How it works
 
-Most intraday moves are noise. A few are the start of a trend. The strategy uses a **noise band**, the range QQQ normally covers by each time of day, to tell the two apart.
-
-1. **Measure what is normal.** For each time of day, take the average distance from the open over the previous 14 days. Draw a band that far above and below today's open and yesterday's close.
+1. **Measure what is normal.** For each time of day, take the average distance from the open over the previous 14 days. Draw a **noise band** that far above and below today's open and yesterday's close.
 2. **Wait for a breakout.** Every half hour from 10:00 to 15:30 in New York, compare the price with the band and with VWAP, the day's average price weighted by volume.
    - Above both: buy.
    - Below both: sell short.
@@ -61,15 +57,15 @@ The same rule was run on 10,000 made-up markets. Each keeps the real size of eve
 
 ## Prop firm challenges
 
+The strategy is now being built into an automated trading system, to be tested live under FTMO's $100k 2-Step rules, starting with a free trial.
+
 The strategy made money out of sample, but the evidence is inconclusive for trading it live with real capital. A prop firm challenge has a different payoff, and a small or uncertain edge can be worth more there.
 
 **The asymmetry.** You pay a fixed fee to trade a simulated account. If you reach the profit targets without breaking the loss limits, you keep most of what the account then makes. The most you can lose is the fee, while the upside stays open. That is a convex payoff, much like buying an option.
 
-**The account used here:** FTMO $100k 2-Step. Reach +10%, then +5%, without losing 5% in a day or 10% overall. The fee is about $635, refunded with the first payout, and the trader keeps 80% of profits.
-
 ### Expected value per account
 
-100,000 simulated accounts built from the OOS days, each followed for three years, holding $175k per trade, which is 1.75 times the account. The three columns show what happens if the true edge is smaller than the one measured.
+100,000 simulated accounts built from the OOS days, each followed for three years, holding $175k per trade, which is 1.75 times the account.
 
 | Per $100k account | OOS edge | Half the edge | Break-even after costs |
 |---|---:|---:|---:|
@@ -85,7 +81,7 @@ At half the edge or less, most accounts lose the fee. The expected value then co
 
 ### Why several accounts help
 
-One account can easily fail. Several, bought **one after another** when the last one closes, give the asymmetry more chances to show up within the same three years.
+While one account can fail, buying several **one after another**, each once the last closes, gives the asymmetry more chances to appear within the same three years.
 
 | Chance of being ahead overall | OOS edge | Half the edge | Break-even after costs |
 |---|---:|---:|---:|
@@ -93,8 +89,6 @@ One account can easily fail. Several, bought **one after another** when the last
 | Up to 2 accounts | 86% | 59% | 31% |
 | Up to 4 accounts | 89% | 66% | 37% |
 | Up to 6 accounts | 89% | 66% | 37% |
-
-Running copies at the same time does something different. It multiplies the expected value, but copies take the same trades, so they pass or fail together. At half the edge, four copies are worth +$18,537 on average against +$7,706 for up to four in turn, but the chance of losing all four fees is 59% against 9%.
 
 ### Three years of accounts, simulated
 
@@ -110,8 +104,6 @@ Each of the 10,000 runs trades one account at a time and buys a new one whenever
 | 5th to 95th percentile | -$2,540 to +$59,387 | -$3,810 to +$43,798 |
 | Accounts bought, on average | 2.2 | 2.9 |
 | Runs never paid | 15% | 31% |
-
-The median run is still behind after its first year. After one year, 42% of runs are ahead at the measured edge and 26% at half of it.
 
 The simulations assume a cost of 0.8 bp per round trip and that 95% of payouts owed arrive. They leave out news restrictions, payout refusals and rule changes. Rules, method and other firms are in [docs/PROP_FIRMS.md](docs/PROP_FIRMS.md).
 
