@@ -1,6 +1,6 @@
 # Prop firm challenges: what these strategies would be worth
 
-Exploratory simulation, 29 December 2026. This is not a pre-registered test, and nothing here changes the verdict of plan 007 (inconclusive). Corrected the same day: the first version gave each phase a one-year limit that the firms do not have (see `AMENDMENTS.md`).
+Exploratory simulation, 29 December 2026. This is not a pre-registered test, and nothing here changes the verdict of plan 007 (inconclusive). An earlier version had an error, described under [Corrections](METHODOLOGY.md#corrections).
 
 ## Method
 
@@ -33,7 +33,7 @@ All versions are in `results/prop_sim.log`.
 
 1. A break-even trader has a positive expected value on the two-phase accounts, because the firm carries the loss. With no costs or time limit the chance of passing FTMO's 10% then 5% targets is 1/2 x 2/3 = 33%; the simulator gives 33.0% on a plain random walk. Break-even still needs enough skill to pay trading costs.
 2. At half edge or less, the median single attempt on the noise band loses the fee. At full edge on FTMO 2-Step it makes about $7,700.
-3. With quality held equal (same Sharpe ratio), trading every day gives no clear advantage. At a Sharpe of 0.5 on FTMO 2-Step: half-hour checks +4,833, noise band +5,176 on final-test days and +3,129 on 2018-2023 days. The advantage reported earlier came from the time limit that does not exist.
+3. With quality held equal (same Sharpe ratio), trading every day gives no clear advantage. At a Sharpe of 0.5 on FTMO 2-Step: half-hour checks +4,833, noise band +5,176 on final-test days and +3,129 on 2018-2023 days.
 4. Frequency only helps if costs are covered. The current rule, about 16 round trips a day, is negative everywhere at full or half edge except about zero on Topstep.
 5. The noise band's best day (9 April 2025, +768bp) was 248bp down inside the day, so at $200k per trade or more it would have broken FTMO's daily limit. At $175k the account survives it. Without that day the FTMO 2-Step figures fall to +8,775 at full edge and +3,829 at half.
 
@@ -41,7 +41,7 @@ All versions are in `results/prop_sim.log`.
 
 Wider spreads and slippage, refusals under discretionary rules, news-window restrictions on funded accounts, leverage and whole-contract limits, rule changes, firm failure, tax and eligibility. Most of the value comes from repeated payouts: if only one payout ever arrived, the final-test noise band on FTMO 2-Step would be worth about +794 at full edge and -254 at break-even. An extra 0.8bp per round trip cuts it to about +8,424 and +281.
 
-Before the time-limit correction, an independent simulator written from the rules matched eight cells on Topstep and FTMO 2-Step. The corrected simulator was checked against a plain one-account-at-a-time version for all five firms: 600 accounts per firm and strategy, no difference.
+The simulator was checked against a plain one-account-at-a-time version for all five firms: 600 accounts per firm and strategy, no difference.
 
 ## Rules used (read 29 December 2026; confirm at checkout)
 

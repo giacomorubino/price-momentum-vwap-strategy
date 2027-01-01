@@ -110,9 +110,9 @@ The simulations assume a cost of 0.8 bp per round trip and that 95% of payouts o
 ## Repository
 
 - [docs/METHODOLOGY.md](docs/METHODOLOGY.md): how the testing was done, how each statistic is computed, the full research log and the limits
-- `PLAN*.md`, `RESULT*.md`: each question, its rules fixed in advance, and what happened
+- [PLAN_007.md](PLAN_007.md): the locked rules for the final test
 - `src/nb.py`: the strategy and its OOS test. `src/readme_stats.py`, `src/readme_plots.py`: the numbers and charts on this page. `src/prop_sim.py`, `src/ftmo_mc.py`: the challenge simulators
-- `results/`: logs and daily results
+- `results/`: the daily results and figures behind this page
 
 Needs Python 3.12, numpy, pandas, scipy, pyarrow and matplotlib. Price data is licensed from Massive (formerly Polygon) and LSEG, so it is not included. Setup notes and sources are in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 

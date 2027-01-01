@@ -3,9 +3,3 @@ __pycache__/
 data/qqq_final/
 data/spy_q4/
 data/vix_full.csv
-results/last5_train_days.csv
-results/last5_oos_days.csv
-results/blind_train_days.csv
-results/blind_oos_days.csv
-results/nb_fetch.log
-results/nb_part1.log

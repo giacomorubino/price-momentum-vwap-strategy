@@ -1,9 +1,0 @@
-"""Noise band, QQQ, open years only: what a normal bad spell looks like. Net of 3 cents a share per round trip and today's sale fee."""
-import numpy as np, pandas as pd, sixrule as s, qday as q
-M = s.Market("QQQ"); g, t, a = s.score(M); x = g[5] - t[5] * (.03 / M.price[M.keep] * 1e4 + .206); u = M.u[M.keep]
-print(f"days {len(x)}, net {x.mean():.2f}bp (t {q.t(x):.2f}), sd {x.std():.1f}, worst days {np.sort(x)[:5].round(0)}, best days {np.sort(x)[-5:].round(0)}, share of profit from best 1% of days {100*np.sort(x)[-14:].sum()/x.sum():.0f}%")
-def dd(z): c = np.cumsum(z, -1); c = np.concatenate([np.zeros(c.shape[:-1] + (1,)), c], -1); return (np.maximum.accumulate(c, -1) - c).max(-1)
-print(f"worst fall from a peak {dd(x):.0f}bp"); c = np.r_[0, np.cumsum(x)]; pk = np.maximum.accumulate(c); w = pd.Series(np.where(c == pk, np.arange(len(c)), np.nan)).ffill().to_numpy(); print("longest wait for a new high, trading days", int((np.arange(len(c)) - w).max()))
-r = np.random.default_rng(1); L = 10
-for n, lab in ((63, "3 months"), (252, "1 year")): i = (r.integers(0, len(x), (20000, -(-n // L)))[:, :, None] + np.arange(L)).reshape(20000, -1)[:, :n] % len(x); z = x[i]; print(lab, "if the old edge is intact: chance of losing money %.0f%%, fall from peak median %.0f, 95th percentile %.0f, 99th %.0f bp" % (100 * (z.sum(1) < 0).mean(), *np.percentile(dd(z), [50, 95, 99])), "| with no edge: 95th percentile %.0f" % np.percentile(dd(z - x.mean()), 95))
-e = np.arange(29, 360, 30); print("half-hours held per active day", round(float((a[5][t[5] > 0] * 389 / 30).mean()), 1), "active share", round(float((t[5] > 0).mean()), 2), "win rate on active days", round(float((x[t[5] > 0] > 0).mean()), 2), "average win", round(float(x[x > 0].mean()), 0), "average loss", round(float(x[(x < 0)].mean()), 0))

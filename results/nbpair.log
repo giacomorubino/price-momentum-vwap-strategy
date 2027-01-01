@@ -1,7 +1,0 @@
-all: 1416 days | QQQ +6.18 (t 4.1, sd 57) | SPY +3.85 (t 3.0, sd 48) | correlation of daily results 0.68
-since May 2022: 353 days | QQQ +6.62 (t 2.2, sd 57) | SPY +5.87 (t 2.5, sd 44) | correlation of daily results 0.77
-QQQ beyond 0.80 x SPY: +3.10 (t 2.8)
-by year {2018: {'Q': 11.9, 'S': 7.1}, 2019: {'Q': 0.5, 'S': -0.2}, 2020: {'Q': 6.6, 'S': 2.1}, 2021: {'Q': 3.8, 'S': 3.1}, 2022: {'Q': 6.8, 'S': 6.2}, 2023: {'Q': 8.4, 'S': 5.2}}
-correlation of yearly averages 0.88
-days both traded 672 only QQQ 163 only SPY 166
-[finished]
